@@ -1,5 +1,6 @@
 # Training_Data_Bot
 
+```
 training_data_bot/
 ├── .gitignore
 ├── requirements.txt
@@ -40,3 +41,4 @@ training_data_bot/
 │   └── decodo/                    # Internet scraping services
 │       ├── __init__.py
 │       └── client.py              # DecodoClient
+```
