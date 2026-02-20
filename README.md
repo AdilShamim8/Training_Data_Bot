@@ -44,3 +44,6 @@ training_data_bot/
 ```
 
 ![Mind Map](https://github.com/AdilShamim8/Training_Data_Bot/blob/main/Training%20Data%20Bot%20Tutorial/Mind%20Map.png)
+
+
+![pdf](https://github.com/AdilShamim8/Training_Data_Bot/blob/main/Training%20Data%20Bot%20Tutorial/Architecting_the_Training_Data_Bot.pdf)
