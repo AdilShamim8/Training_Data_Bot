@@ -42,3 +42,5 @@ training_data_bot/
 │       ├── __init__.py
 │       └── client.py              # DecodoClient
 ```
+
+![Mind Map](https://github.com/AdilShamim8/Training_Data_Bot/blob/main/Training%20Data%20Bot%20Tutorial/Mind%20Map.png)
