@@ -1,46 +1,161 @@
-# Training_Data_Bot
+# Training Data Bot
 
-```
-training_data_bot/
-├── .gitignore
-├── requirements.txt
-├── README.md
-├── training_data_bot/
-│   ├── __init__.py                # Package entry point (The Reception Desk)
-│   ├── bot.py                     # Main TrainingDataBot class (The Factory Manager)
-│   ├── models.py                  # Core Data Models using Pydantic (The Blueprints)
-│   ├── core/                      # Core configurations and utilities
-│   │   ├── __init__.py
-│   │   ├── config.py              # settings
-│   │   ├── exceptions.py          # TrainingDataBotError, ConfigurationError, etc.
-│   │   └── logging.py             # get_logger, LogContext
-│   ├── sources/                   # Document Highway System (Loaders)
-│   │   ├── __init__.py
-│   │   ├── base.py                # BaseLoader
-│   │   ├── unified.py             # UnifiedLoader (Traffic Controller)
-│   │   ├── document.py            # DocumentLoader (TXT, MD, HTML, CSV, DOCX, JSON)
-│   │   ├── pdf.py                 # PDFLoader
-│   │   └── web.py                 # WebLoader
-│   ├── tasks/                     # Task execution instructions
-│   │   ├── __init__.py
-│   │   ├── manager.py             # TaskManager
-│   │   └── generators.py          # QAGenerator, ClassificationGenerator, etc.
-│   ├── preprocessing/             # Text cleaning and chunking
-│   │   ├── __init__.py
-│   │   └── text_preprocessor.py   # TextPreprocessor
-│   ├── evaluation/                # Quality control inspectors
-│   │   ├── __init__.py
-│   │   └── quality_evaluator.py   # QualityEvaluator
-│   ├── storage/                   # Database and export logic
-│   │   ├── __init__.py
-│   │   ├── exporter.py            # DatasetExporter
-│   │   └── database.py            # DatabaseManager
-│   ├── ai/                        # AI processing
-│   │   ├── __init__.py
-│   │   └── client.py              # AIClient
-│   └── decodo/                    # Internet scraping services
-│       ├── __init__.py
-│       └── client.py              # DecodoClient
+Enterprise-grade training data curation bot for building LLM fine-tuning datasets from files and web sources.
+
+This project follows the architecture from **Production AI Tutorial.pdf** (Steps 1-5):
+- Package entry point (`training_data_bot/__init__.py`)
+- Main orchestrator (`TrainingDataBot`)
+- Core data models (`models.py`)
+- Unified document loading pipeline (`UnifiedLoader`)
+- Specialized loaders (`DocumentLoader`, `PDFLoader`, `WebLoader`)
+
+## Project Purpose
+
+`TrainingDataBot` provides one high-level workflow:
+1. Load documents from mixed sources (file paths, folders, URLs)
+2. Chunk and process content into training examples
+3. Evaluate dataset quality
+4. Export dataset in standard formats
+
+## Simple Summary Comment (From the PDF)
+
+"If you’re new to this project, think of it like a smart factory: one main manager (`TrainingDataBot`) accepts documents from many places, sends each document to the right specialist loader (PDF, text, or web), breaks the text into smaller chunks, creates training examples, checks quality, and exports a clean dataset. The big idea in the tutorial is to hide complexity behind one easy interface, so users can run the full pipeline without knowing the internal details."
+
+## Installation
+
+### 1) Create and activate a virtual environment
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-![Mind Map](https://github.com/AdilShamim8/Training_Data_Bot/blob/main/Training%20Data%20Bot%20Tutorial/Mind%20Map.png)
+### 2) Install dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Quick Start
+
+```python
+import asyncio
+from training_data_bot import TrainingDataBot
+
+async def main():
+    async with TrainingDataBot() as bot:
+        documents = await bot.load_documents([
+            "docs/manual.pdf",
+            "docs/notes.txt",
+            "https://example.com/help"
+        ])
+
+        dataset = await bot.process_documents(
+            documents=documents,
+            task_types=None,  # defaults to QA, classification, summarization
+            quality_filter=True,
+        )
+
+        report = await bot.evaluate_dataset(dataset)
+        print(report.overall_score, report.passed)
+
+        await bot.export_dataset(
+            dataset=dataset,
+            output_path="output/training_data.jsonl",
+            format="jsonl",
+            split_data=True,
+        )
+
+        print(bot.get_statistics())
+
+asyncio.run(main())
+```
+
+## How It Works
+
+### 1) Loading (`sources/`)
+- `UnifiedLoader` auto-detects source type and routes to:
+  - `PDFLoader` for PDF
+  - `DocumentLoader` for TXT/MD/HTML/JSON/CSV/DOCX
+  - `WebLoader` for HTTP/HTTPS URLs
+- Supports directory loading with parallel execution.
+
+### 2) Preprocessing (`preprocessing/`)
+- `TextPreprocessor.chunk_document()` splits each document into `TextChunk` entries using chunk size + overlap.
+
+### 3) Task Generation (`tasks/`)
+- `TaskManager` applies task generators per chunk:
+  - `QAGenerator`
+  - `ClassificationGenerator`
+  - `SummarizationGenerator`
+- Produces candidate training example content (`input_text`, `output_text`).
+
+### 4) Quality Evaluation (`evaluation/`)
+- `QualityEvaluator` scores examples and datasets using tutorial-aligned metrics:
+  - `toxicity`, `bias`, `diversity`, `coherence`, `relevance`
+- Returns a `QualityReport` with pass/fail + warnings/issues.
+
+### 5) Export (`storage/`)
+- `DatasetExporter` supports: `jsonl`, `json`, `csv`
+- Optional split export (`train`, `validation`, `test`) for `jsonl`.
+
+## Public API
+
+Import directly from package root:
+
+```python
+from training_data_bot import (
+    TrainingDataBot,
+    settings,
+    UnifiedLoader,
+    QAGenerator,
+    DatasetExporter,
+)
+```
+
+## Fixes and Enhancements Made
+
+During review against the tutorial, the following issues were identified and corrected:
+
+1. **Critical orchestration stubs fixed**
+   - Implemented `TrainingDataBot.process_documents()`
+   - Implemented `TrainingDataBot.evaluate_dataset()`
+   - Implemented `TrainingDataBot.export_dataset()`
+   - Added robust internal statistics helpers used by `get_statistics()`
+
+2. **Missing processing pipeline implemented**
+   - Implemented text chunking in `TextPreprocessor`
+   - Implemented task generators and task manager execution flow
+   - Implemented dataset quality scoring/reporting
+   - Implemented exporter logic for JSONL/JSON/CSV + optional splitting
+
+3. **Broken package exports fixed**
+   - Added missing subpackage `__init__.py` files for:
+     - `core`, `sources`, `tasks`, `preprocessing`, `evaluation`, `storage`, `ai`, `decodo`
+   - Ensures root-level imports in `training_data_bot/__init__.py` resolve correctly.
+
+4. **Runtime validation completed**
+   - Executed a smoke test covering: load → process → evaluate → export
+   - Verified successful end-to-end run and clean teardown.
+
+## Notes
+
+- This implementation is intentionally lightweight and deterministic in generation/evaluation so the full tutorial workflow is runnable out of the box.
+- You can extend generators and quality scoring with model-based logic (`AIClient`) as a next step.
+
+## Verification: Added Details You Were Right About
+
+After re-checking the PDF tutorial structure, these important points are now explicitly covered in this README:
+
+- The tutorial scope here is **Steps 1-5 only** (the provided PDF ends at page 52, Step 5 conclusion).
+- `__init__.py` is the package “front desk” that exposes the public API.
+- `TrainingDataBot` is the orchestrator with lifecycle flow (load → process → evaluate → export → cleanup).
+- The document highway design includes auto-detection, specialist routing, parallel loading, and error handling.
+- Core data model families are part of the intended architecture (documents, tasks, training examples, quality reports, jobs).
+
+Implementation note: advanced model-driven generation is still intentionally simplified in this codebase (deterministic generators), which keeps the tutorial workflow runnable while leaving room to plug in `AIClient` later.
+
+## License
+
+See `LICENSE`.
