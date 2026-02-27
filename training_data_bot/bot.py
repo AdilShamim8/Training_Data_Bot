@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional, Union, Any
 from uuid import UUID
@@ -16,7 +17,7 @@ from .evaluation.quality_evaluator import QualityEvaluator
 from .storage.exporter import DatasetExporter
 from .storage.database import DatabaseManager
 
-from .models import Document, Dataset, ProcessingJob, TaskType, QualityReport, DocumentType
+from .models import Document, Dataset, ProcessingJob, TaskType, QualityReport, DocumentType, TrainingExample
 
 class TrainingDataBot:
     """
@@ -100,11 +101,88 @@ class TrainingDataBot:
         quality_filter: bool = True,
         **kwargs
     ) -> Dataset:
-        # Implementation orchestration happens here (chunking -> task gen -> quality check -> dataset build)
-        pass
+        documents = documents or list(self.documents.values())
+        if not documents:
+            raise TrainingDataBotError("No documents provided for processing")
+
+        task_types = task_types or [
+            TaskType.QA_GENERATION,
+            TaskType.CLASSIFICATION,
+            TaskType.SUMMARIZATION,
+        ]
+
+        chunk_size = int(kwargs.get("chunk_size", 800))
+        overlap = int(kwargs.get("overlap", 120))
+        quality_threshold = float(kwargs.get("quality_threshold", 0.65))
+
+        job = ProcessingJob(
+            name=f"document_processing_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}",
+            job_type="document_processing",
+            status="running",
+            total_items=len(documents),
+            processed_items=0,
+            started_at=datetime.utcnow(),
+            estimated_completion=datetime.utcnow() + timedelta(minutes=max(1, len(documents))),
+        )
+        self.jobs[job.id] = job
+
+        try:
+            training_examples: List[TrainingExample] = []
+
+            for document in documents:
+                chunks = self.preprocessor.chunk_document(document, chunk_size=chunk_size, overlap=overlap)
+                if not chunks:
+                    job.processed_items += 1
+                    continue
+
+                task_outputs = await self.task_manager.execute(chunks, task_types)
+                for item in task_outputs:
+                    candidate = TrainingExample(
+                        input_text=item["input_text"],
+                        output_text=item["output_text"],
+                        task_type=item["task_type"],
+                        source_document_id=document.id,
+                        quality_scores={},
+                    )
+
+                    if quality_filter:
+                        scores = self.evaluator.score_example(candidate)
+                        candidate.quality_scores = scores
+                        score = scores.get("coherence", 0.0)
+                        if score < quality_threshold:
+                            continue
+
+                    training_examples.append(candidate)
+
+                job.processed_items += 1
+
+            dataset = Dataset(
+                name=kwargs.get("dataset_name", "training_dataset"),
+                description=kwargs.get("dataset_description", "Generated training dataset from source documents"),
+                examples=training_examples,
+                total_examples=len(training_examples),
+                train_split=float(kwargs.get("train_split", 0.8)),
+                validation_split=float(kwargs.get("validation_split", 0.1)),
+                test_split=float(kwargs.get("test_split", 0.1)),
+            )
+
+            self.datasets[dataset.id] = dataset
+            job.status = "completed"
+            return dataset
+        except Exception:
+            job.status = "failed"
+            raise
 
     async def evaluate_dataset(self, dataset: Dataset, detailed_report: bool = True) -> QualityReport:
-        pass
+        report = await self.evaluator.evaluate(dataset)
+        if detailed_report:
+            self.logger.info(
+                "Dataset quality report generated | score=%.3f | passed=%s | issues=%d",
+                report.overall_score,
+                report.passed,
+                len(report.issues),
+            )
+        return report
 
     async def export_dataset(
         self,
@@ -114,7 +192,14 @@ class TrainingDataBot:
         split_data: bool = True,
         **kwargs
     ) -> Path:
-        pass
+        exported_path = await self.exporter.export(
+            dataset=dataset,
+            path=output_path,
+            format=format,
+            split_data=split_data,
+        )
+        self.logger.info("Dataset exported: %s", exported_path)
+        return Path(exported_path)
 
     async def quick_process(
         self,
@@ -132,20 +217,41 @@ class TrainingDataBot:
         return {
             "documents": {
                 "total": len(self.documents),
-                "by_type": {},  # Self calculation logic
+                "by_type": self._count_documents_by_type(),
                 "total_size": sum(doc.word_count for doc in self.documents.values())
             },
             "datasets": {
                 "total": len(self.datasets),
                 "total_examples": sum(len(ds.examples) for ds in self.datasets.values()),
-                "by_task_type": {} # Self calculation logic
+                "by_task_type": self._count_examples_by_task_type()
             },
             "jobs": {
                 "total": len(self.jobs),
-                "active": len([j for j in self.jobs.values() if j.status == 'active']),
-                "by_status": {}
+                "active": len([j for j in self.jobs.values() if j.status in {'active', 'running'}]),
+                "by_status": self._count_jobs_by_status()
             }
         }
+
+    def _count_documents_by_type(self) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        for doc in self.documents.values():
+            key = doc.doc_type.value
+            counts[key] = counts.get(key, 0) + 1
+        return counts
+
+    def _count_examples_by_task_type(self) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        for dataset in self.datasets.values():
+            for example in dataset.examples:
+                key = example.task_type.value
+                counts[key] = counts.get(key, 0) + 1
+        return counts
+
+    def _count_jobs_by_status(self) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        for job in self.jobs.values():
+            counts[job.status] = counts.get(job.status, 0) + 1
+        return counts
 
     async def cleanup(self):
         """Cleanup resources and close connections."""
