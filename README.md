@@ -161,7 +161,7 @@ Implementation note: advanced model-driven generation is still intentionally sim
 See `LICENSE`.
 
 
-```
+```mermaid
 graph LR
     %% Main Nodes
     Root["📁 Project Root"]
