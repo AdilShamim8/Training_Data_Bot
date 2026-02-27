@@ -159,3 +159,73 @@ Implementation note: advanced model-driven generation is still intentionally sim
 ## License
 
 See `LICENSE`.
+
+
+```
+graph LR
+    %% Main Nodes
+    Root["📁 Project Root"]
+    
+    %% Top-Level Files & Folders
+    Root --> D1["📁 Training Data Bot Tutorial"]
+    Root --> F1("📄 Architecting_the_Training_Data_Bot.pdf")
+    Root --> F2("📄 Production AI Tutorial.pdf")
+    Root --> F3("🖼️ Mind Map.png")
+    
+    %% Main Package
+    Root --> Pkg["📁 training_data_bot"]
+    
+    Pkg --> Pkg_Init("🐍 __init__.py")
+    Pkg --> Pkg_Bot("🐍 bot.py")
+    
+    %% Subpackages
+    Pkg --> AI["📁 ai"]
+    AI --> AI_Init("🐍 __init__.py")
+    AI --> AI_Client("🐍 client.py")
+    
+    Pkg --> Core["📁 core"]
+    Core --> Core_Init("🐍 __init__.py")
+    Core --> Core_Config("🐍 config.py")
+    Core --> Core_Exc("🐍 exceptions.py")
+    Core --> Core_Log("🐍 logging.py")
+    
+    Pkg --> Decodo["📁 decodo"]
+    Decodo --> Dec_Init("🐍 __init__.py")
+    Decodo --> Dec_Client("🐍 client.py")
+    
+    Pkg --> Eval["📁 evaluation"]
+    Eval --> Eval_Init("🐍 __init__.py")
+    Eval --> Eval_Qual("🐍 quality_evaluator.py")
+    
+    Pkg --> Preproc["📁 preprocessing"]
+    Preproc --> Pre_Init("🐍 __init__.py")
+    Preproc --> Pre_Text("🐍 text_preprocessor.py")
+    
+    Pkg --> Sources["📁 sources"]
+    Sources --> Src_Init("🐍 __init__.py")
+    Sources --> Src_Base("🐍 base.py")
+    Sources --> Src_Doc("🐍 document.py")
+    Sources --> Src_PDF("🐍 pdf.py")
+    Sources --> Src_Uni("🐍 unified.py")
+    Sources --> Src_Web("🐍 web.py")
+    
+    Pkg --> Storage["📁 storage"]
+    Storage --> Sto_Init("🐍 __init__.py")
+    Storage --> Sto_DB("🐍 database.py")
+    Storage --> Sto_Exp("🐍 exporter.py")
+    
+    Pkg --> Tasks["📁 tasks"]
+    Tasks --> Task_Init("🐍 __init__.py")
+    Tasks --> Task_Gen("🐍 generators.py")
+    Tasks --> Task_Man("🐍 manager.py")
+    
+    %% Styling classes for a polished look
+    classDef folder fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000;
+    classDef file fill:#fff8e1,stroke:#ff8f00,stroke-width:1px,color:#000;
+    classDef python fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px,color:#000;
+    
+    %% Applying styles
+    class Root,D1,Pkg,AI,Core,Decodo,Eval,Preproc,Sources,Storage,Tasks folder;
+    class F1,F2,F3 file;
+    class Pkg_Init,Pkg_Bot,AI_Init,AI_Client,Core_Init,Core_Config,Core_Exc,Core_Log,Dec_Init,Dec_Client,Eval_Init,Eval_Qual,Pre_Init,Pre_Text,Src_Init,Src_Base,Src_Doc,Src_PDF,Src_Uni,Src_Web,Sto_Init,Sto_DB,Sto_Exp,Task_Init,Task_Gen,Task_Man python;
+```
