@@ -1,164 +1,221 @@
-[# Training Data Bot
+# Training Data Bot
 
-Enterprise-grade training data curation bot for building LLM fine-tuning datasets from files and web sources.
+Training Data Bot helps you turn raw documents into clean training datasets for LLM fine-tuning.
 
-This project follows the architecture from **Production AI Tutorial.pdf** (Steps 1-5):
-- Package entry point (`training_data_bot/__init__.py`)
-- Main orchestrator (`TrainingDataBot`)
-- Core data models (`models.py`)
-- Unified document loading pipeline (`UnifiedLoader`)
-- Specialized loaders (`DocumentLoader`, `PDFLoader`, `WebLoader`)
+It supports mixed input sources (PDF, text files, folders, URLs), generates multiple task-style examples, scores quality, and exports the result in common formats.
 
-## Project Purpose
+---
 
-`TrainingDataBot` provides one high-level workflow:
-1. Load documents from mixed sources (file paths, folders, URLs)
-2. Chunk and process content into training examples
-3. Evaluate dataset quality
-4. Export dataset in standard formats
+## Why this project is useful
 
-## Simple Summary Comment (From the PDF)
+People often have useful content spread across manuals, notes, web pages, and internal docs, but that content is not ready for model training.
 
-"If you’re new to this project, think of it like a smart factory: one main manager (`TrainingDataBot`) accepts documents from many places, sends each document to the right specialist loader (PDF, text, or web), breaks the text into smaller chunks, creates training examples, checks quality, and exports a clean dataset. The big idea in the tutorial is to hide complexity behind one easy interface, so users can run the full pipeline without knowing the internal details."
+This project helps by:
 
-## Installation
+1. **Collecting content automatically** from files, directories, and websites.
+2. **Converting content into training examples** (QA, classification, summarization).
+3. **Filtering low-quality examples** using quality scoring.
+4. **Exporting a dataset** in JSONL/JSON/CSV for downstream ML workflows.
 
-### 1) Create and activate a virtual environment
+In simple terms: it saves time and gives teams a repeatable pipeline instead of manual copy-paste dataset creation.
 
-**Windows (PowerShell):**
+---
+
+## How the project works (pipeline)
+
+The main orchestrator is `TrainingDataBot`. It runs this workflow:
+
+1. **Load documents**
+  - `UnifiedLoader` detects input type and routes to:
+    - `PDFLoader`
+    - `DocumentLoader`
+    - `WebLoader`
+
+2. **Preprocess text**
+  - `TextPreprocessor` chunks each document into overlapping text segments.
+
+3. **Generate training tasks**
+  - `TaskManager` applies task generators:
+    - QA generation
+    - Classification
+    - Summarization
+
+4. **Evaluate quality**
+  - `QualityEvaluator` scores dataset quality and returns a `QualityReport`.
+  - Optional quality filtering removes weaker examples.
+
+5. **Export dataset**
+  - `DatasetExporter` writes output as `jsonl`, `json`, or `csv`.
+  - Optional split export for train/validation/test.
+
+---
+
+## Project structure (high level)
+
+- `training_data_bot/bot.py` → main orchestrator (`TrainingDataBot`)
+- `training_data_bot/sources/` → file/pdf/web loading
+- `training_data_bot/preprocessing/` → chunking and text preparation
+- `training_data_bot/tasks/` → training example generation
+- `training_data_bot/evaluation/` → quality scoring
+- `training_data_bot/storage/` → dataset exporting and persistence helpers
+- `training_data_bot/models.py` → core data models
+
+---
+
+## Step-by-step: how to run this project
+
+## 1) Open terminal in project root
+
+Make sure your terminal is inside:
+
+`D:\Training_Data_Bot-main`
+
+## 2) Create a virtual environment
+
+### Windows PowerShell
+
 ```powershell
 python -m venv .venv
+```
+
+## 3) Activate the environment
+
+### Windows PowerShell
+
+```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 2) Install dependencies
+If PowerShell blocks script execution, run once:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate again.
+
+## 4) Install dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-## Quick Start
+## 5) Run a quick end-to-end example
+
+Create a file named `run_example.py` in the project root and paste:
 
 ```python
 import asyncio
 from training_data_bot import TrainingDataBot
 
+
 async def main():
-    async with TrainingDataBot() as bot:
-        documents = await bot.load_documents([
-            "docs/manual.pdf",
-            "docs/notes.txt",
-            "https://example.com/help"
-        ])
+   async with TrainingDataBot() as bot:
+      documents = await bot.load_documents([
+        "docs/manual.pdf",
+        "docs/notes.txt",
+        "https://example.com/help"
+      ])
 
-        dataset = await bot.process_documents(
-            documents=documents,
-            task_types=None,  # defaults to QA, classification, summarization
-            quality_filter=True,
-        )
+      dataset = await bot.process_documents(
+        documents=documents,
+        task_types=None,
+        quality_filter=True,
+        chunk_size=800,
+        overlap=120,
+        quality_threshold=0.65,
+      )
 
-        report = await bot.evaluate_dataset(dataset)
-        print(report.overall_score, report.passed)
+      report = await bot.evaluate_dataset(dataset)
+      print("Quality score:", report.overall_score)
+      print("Passed:", report.passed)
 
-        await bot.export_dataset(
-            dataset=dataset,
-            output_path="output/training_data.jsonl",
-            format="jsonl",
-            split_data=True,
-        )
+      output_path = await bot.export_dataset(
+        dataset=dataset,
+        output_path="output/training_data.jsonl",
+        format="jsonl",
+        split_data=True,
+      )
 
-        print(bot.get_statistics())
+      print("Exported to:", output_path)
+      print("Stats:", bot.get_statistics())
 
-asyncio.run(main())
+
+if __name__ == "__main__":
+   asyncio.run(main())
 ```
 
-## How It Works
+Run it:
 
-### 1) Loading (`sources/`)
-- `UnifiedLoader` auto-detects source type and routes to:
-  - `PDFLoader` for PDF
-  - `DocumentLoader` for TXT/MD/HTML/JSON/CSV/DOCX
-  - `WebLoader` for HTTP/HTTPS URLs
-- Supports directory loading with parallel execution.
+```powershell
+python run_example.py
+```
 
-### 2) Preprocessing (`preprocessing/`)
-- `TextPreprocessor.chunk_document()` splits each document into `TextChunk` entries using chunk size + overlap.
+## 6) Check output
 
-### 3) Task Generation (`tasks/`)
-- `TaskManager` applies task generators per chunk:
-  - `QAGenerator`
-  - `ClassificationGenerator`
-  - `SummarizationGenerator`
-- Produces candidate training example content (`input_text`, `output_text`).
+After a successful run, you should see dataset files under `output/`.
 
-### 4) Quality Evaluation (`evaluation/`)
-- `QualityEvaluator` scores examples and datasets using tutorial-aligned metrics:
-  - `toxicity`, `bias`, `diversity`, `coherence`, `relevance`
-- Returns a `QualityReport` with pass/fail + warnings/issues.
+---
 
-### 5) Export (`storage/`)
-- `DatasetExporter` supports: `jsonl`, `json`, `csv`
-- Optional split export (`train`, `validation`, `test`) for `jsonl`.
-
-## Public API
-
-Import directly from package root:
+## Minimal usage API
 
 ```python
-from training_data_bot import (
-    TrainingDataBot,
-    settings,
-    UnifiedLoader,
-    QAGenerator,
-    DatasetExporter,
-)
+from training_data_bot import TrainingDataBot
 ```
 
-## Fixes and Enhancements Made
+Main methods:
 
-During review against the tutorial, the following issues were identified and corrected:
+- `load_documents(...)`
+- `process_documents(...)`
+- `evaluate_dataset(...)`
+- `export_dataset(...)`
+- `get_statistics()`
 
-1. **Critical orchestration stubs fixed**
-   - Implemented `TrainingDataBot.process_documents()`
-   - Implemented `TrainingDataBot.evaluate_dataset()`
-   - Implemented `TrainingDataBot.export_dataset()`
-   - Added robust internal statistics helpers used by `get_statistics()`
+---
 
-2. **Missing processing pipeline implemented**
-   - Implemented text chunking in `TextPreprocessor`
-   - Implemented task generators and task manager execution flow
-   - Implemented dataset quality scoring/reporting
-   - Implemented exporter logic for JSONL/JSON/CSV + optional splitting
+## Common real-world use cases
 
-3. **Broken package exports fixed**
-   - Added missing subpackage `__init__.py` files for:
-     - `core`, `sources`, `tasks`, `preprocessing`, `evaluation`, `storage`, `ai`, `decodo`
-   - Ensures root-level imports in `training_data_bot/__init__.py` resolve correctly.
+1. **Support chatbot training**
+  - Convert help-center docs + FAQs into QA training examples.
 
-4. **Runtime validation completed**
-   - Executed a smoke test covering: load → process → evaluate → export
-   - Verified successful end-to-end run and clean teardown.
+2. **Internal knowledge assistant**
+  - Transform company policies and manuals into structured fine-tuning data.
+
+3. **Domain-specific model improvement**
+  - Build a custom dataset from technical documentation in finance, legal, healthcare, etc.
+
+4. **Data curation workflows for ML teams**
+  - Standardize document-to-dataset preprocessing in one repeatable pipeline.
+
+---
+
+## Troubleshooting
+
+- **Module import errors**
+  - Confirm virtual environment is active before running Python.
+
+- **No output examples generated**
+  - Check that source files/URLs are valid and contain enough text.
+
+- **Very few examples after filtering**
+  - Lower `quality_threshold` or set `quality_filter=False`.
+
+- **Path/file not found**
+  - Use correct absolute/relative paths for your local files.
+
+---
 
 ## Notes
 
-- This implementation is intentionally lightweight and deterministic in generation/evaluation so the full tutorial workflow is runnable out of the box.
-- You can extend generators and quality scoring with model-based logic (`AIClient`) as a next step.
+- Current AI/Decodo clients are lightweight placeholders; the pipeline is designed to be extendable.
+- The default generation/evaluation behavior is deterministic and tutorial-friendly.
 
-## Verification: Added Details You Were Right About
-
-After re-checking the PDF tutorial structure, these important points are now explicitly covered in this README:
-
-- The tutorial scope here is **Steps 1-5 only** (the provided PDF ends at page 52, Step 5 conclusion).
-- `__init__.py` is the package “front desk” that exposes the public API.
-- `TrainingDataBot` is the orchestrator with lifecycle flow (load → process → evaluate → export → cleanup).
-- The document highway design includes auto-detection, specialist routing, parallel loading, and error handling.
-- Core data model families are part of the intended architecture (documents, tasks, training examples, quality reports, jobs).
-
-Implementation note: advanced model-driven generation is still intentionally simplified in this codebase (deterministic generators), which keeps the tutorial workflow runnable while leaving room to plug in `AIClient` later.
+---
 
 ## License
 
-See `LICENSE`.](https://github.com/AdilShamim8/Training_Data_Bot)
+See `LICENSE`.
+
 
 
 ```mermaid
