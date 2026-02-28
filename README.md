@@ -1,4 +1,4 @@
-# Training Data Bot
+[# Training Data Bot
 
 Enterprise-grade training data curation bot for building LLM fine-tuning datasets from files and web sources.
 
@@ -158,7 +158,7 @@ Implementation note: advanced model-driven generation is still intentionally sim
 
 ## License
 
-See `LICENSE`.
+See `LICENSE`.](https://github.com/AdilShamim8/Training_Data_Bot)
 
 
 ```mermaid
