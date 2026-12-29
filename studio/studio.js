@@ -85,15 +85,33 @@
   });
 
   // ------------------------------------------------------------ tabs
-  var tabs = document.querySelectorAll(".tab");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       selectView(tab.dataset.view);
+      tab.focus();
+    });
+    // ARIA tablist keyboard pattern: arrows move between tabs,
+    // Home/End jump to the first/last, Tab itself leaves the list
+    tab.addEventListener("keydown", function (event) {
+      var index = tabs.indexOf(event.currentTarget);
+      var target = null;
+      if (event.key === "ArrowRight") { target = (index + 1) % tabs.length; }
+      else if (event.key === "ArrowLeft") { target = (index - 1 + tabs.length) % tabs.length; }
+      else if (event.key === "Home") { target = 0; }
+      else if (event.key === "End") { target = tabs.length - 1; }
+      if (target !== null) {
+        event.preventDefault();
+        tabs[target].focus();
+        selectView(tabs[target].dataset.view);
+      }
     });
   });
   function selectView(name) {
     tabs.forEach(function (tab) {
-      tab.setAttribute("aria-selected", tab.dataset.view === name ? "true" : "false");
+      var selected = tab.dataset.view === name;
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.tabIndex = selected ? 0 : -1; // roving tabindex
     });
     document.querySelectorAll(".view").forEach(function (view) {
       view.hidden = view.id !== "view-" + name;

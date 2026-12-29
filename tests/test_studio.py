@@ -80,3 +80,15 @@ def test_private_data_stays_local():
     js = (STUDIO / "studio.js").read_text(encoding="utf-8")
     for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket", "navigator.sendBeacon"):
         assert forbidden not in js, f"network primitive {forbidden} found in the local-first studio"
+
+
+def test_tablist_keyboard_pattern_is_implemented():
+    """ARIA tablist contract: roving tabindex + arrow/Home/End handlers."""
+    js = (STUDIO / "studio.js").read_text(encoding="utf-8")
+    html = (STUDIO / "index.html").read_text(encoding="utf-8")
+    assert 'role="tablist"' in html and 'aria-orientation="horizontal"' in html
+    for key in ("ArrowRight", "ArrowLeft", "Home", "End"):
+        assert f'"{key}"' in js, f"missing {key} handler"
+    assert "tabIndex = selected ? 0 : -1" in js  # roving tabindex
+    # tabs must carry role=tab for the pattern to be complete
+    assert html.count('role="tab"') >= 9
