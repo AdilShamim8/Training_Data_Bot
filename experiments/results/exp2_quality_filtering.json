@@ -1,0 +1,71 @@
+{
+  "research_question": "What does the deterministic quality policy retain and reject, and how often does it falsely reject a record the author benchmark accepts?",
+  "hypothesis": "The policy removes defect records (unsupported, unsafe, PII-bearing, malformed) with few or no false rejections of grounded generated records, at the cost of some retention.",
+  "baseline": "no filtering (all generated records retained)",
+  "sample": {
+    "generated_records": 30,
+    "benchmark_cases": 15
+  },
+  "config": {
+    "thresholds": {
+      "schema_validity": 1.0,
+      "completeness": 1.0,
+      "groundedness": 0.5,
+      "instruction_compliance": 1.0,
+      "safety_lexical": 1.0,
+      "privacy_risk": 0.75
+    },
+    "dimensions": [
+      "schema_validity",
+      "completeness",
+      "groundedness",
+      "instruction_compliance",
+      "length_sanity",
+      "linguistic_quality",
+      "provenance_completeness",
+      "safety_lexical",
+      "privacy_risk"
+    ]
+  },
+  "measurements": {
+    "retention": {
+      "unfiltered": 30,
+      "filtered": 30,
+      "retained_fraction": 1.0
+    },
+    "quality_means_before": {
+      "schema_validity": 1.0,
+      "completeness": 1.0,
+      "groundedness": 0.95,
+      "instruction_compliance": 1.0,
+      "length_sanity": 1.0,
+      "linguistic_quality": 0.781,
+      "provenance_completeness": 1.0,
+      "safety_lexical": 1.0,
+      "privacy_risk": 1.0
+    },
+    "quality_means_after": {
+      "schema_validity": 1.0,
+      "completeness": 1.0,
+      "groundedness": 0.95,
+      "instruction_compliance": 1.0,
+      "length_sanity": 1.0,
+      "linguistic_quality": 0.781,
+      "provenance_completeness": 1.0,
+      "safety_lexical": 1.0,
+      "privacy_risk": 1.0
+    },
+    "rejection_reasons": {},
+    "false_rejections_of_accepted_records": 0,
+    "benchmark_defects_caught": 4
+  },
+  "findings": "see measurements — retention and false-rejection counts are the numbers that matter; quality means shift only on the dimensions the policy gates",
+  "failure_cases": "false rejections observed: 0 — listed as record ids in measurements when non-zero",
+  "limitations": "Author-labeled ground truth on a small synthetic corpus; the false-rejection rate is a case count, not a statistically robust estimate. Heuristic filtering here is the deterministic policy, not a model-based filter (the DCLM-scale comparison of model vs heuristic filtering is a different regime entirely).",
+  "experiment": "exp2_quality_filtering",
+  "recorded_at": "2026-12-29T05:29:34+00:00",
+  "elapsed_seconds": 0.019,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp2_quality_filtering.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}
