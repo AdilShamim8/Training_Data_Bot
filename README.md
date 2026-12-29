@@ -64,43 +64,54 @@ The main orchestrator is `TrainingDataBot`. It runs this workflow:
 
 ## Step-by-step: how to run this project
 
-## 1) Open terminal in project root
+These instructions work on **Windows, macOS, and Linux** with Python 3.9 or newer.
 
-Make sure your terminal is inside:
+### 1) Open a terminal in the project root
 
-`D:\Training_Data_Bot-main`
+```bash
+cd Training_Data_Bot
+```
 
-## 2) Create a virtual environment
+### 2) Create and activate a virtual environment
 
-### Windows PowerShell
+**Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
-```
-
-## 3) Activate the environment
-
-### Windows PowerShell
-
-```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks script execution, run once:
+If PowerShell blocks script execution, run once, then activate again:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-Then activate again.
+**macOS / Linux (bash or zsh)**
 
-## 4) Install dependencies
-
-```powershell
-pip install -r requirements.txt
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-## 5) Run a quick end-to-end example
+### 3) Install the package
+
+```bash
+pip install -e .
+```
+
+This installs the `training_data_bot` package and its core dependencies
+(pydantic, httpx, beautifulsoup4, PyMuPDF). Optional features install as extras:
+
+```bash
+pip install -e ".[docx]"     # DOCX source support
+pip install -e ".[parquet]"  # Parquet export support
+pip install -e ".[dev]"      # test dependencies (pytest, docx, parquet)
+```
+
+You can also run `pip install -r requirements.txt` for the full legacy dependency set.
+
+### 4) Run a quick end-to-end example
 
 Create a file named `run_example.py` in the project root and paste:
 
@@ -147,13 +158,16 @@ if __name__ == "__main__":
 
 Run it:
 
-```powershell
+```bash
 python run_example.py
 ```
 
-## 6) Check output
+### 5) Check output
 
-After a successful run, you should see dataset files under `output/`.
+The exporter writes train/validation/test files under `output/`
+(`training_data_train.jsonl`, `training_data_validation.jsonl`,
+`training_data_test.jsonl`), and `export_dataset` returns the path of the train
+artifact it actually wrote.
 
 ---
 
@@ -207,14 +221,27 @@ Main methods:
 
 ## Notes
 
-- Current AI/Decodo clients are lightweight placeholders; the pipeline is designed to be extendable.
-- The default generation/evaluation behavior is deterministic and tutorial-friendly.
+- **The AI and Decodo clients are placeholders.** `AIClient` and `DecodoClient` are
+  empty stubs kept for interface compatibility; no model API calls are made.
+- **Generation and evaluation are deterministic and tutorial-oriented.** Training
+  examples are produced by fixed local heuristics, and quality scores are simple
+  deterministic heuristics — they are not model judgments.
+- The verified capability gaps this project is closing are tracked in
+  [docs/gap-register.md](docs/gap-register.md); what changed and when is recorded in
+  [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 ## License
 
-See `LICENSE`.
+The code in this repository is released under the MIT license (see
+[LICENSE](LICENSE)).
+
+**The MIT license covers the code only.** It does not change the licenses of any
+documents you feed into the pipeline, and it does not grant rights to third-party
+source content or to datasets you generate from it. You are responsible for having
+the right to use your source documents, and for the contents of any dataset you
+publish.
 
 
 
