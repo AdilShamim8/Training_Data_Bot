@@ -1,0 +1,48 @@
+{
+  "research_question": "Does a diversity-aware per-document family cap change task-family coverage entropy, distinct-output share and record yield relative to unrestricted generation?",
+  "hypothesis": "The balanced policy trades raw record count for higher family entropy (more task types per document) while keeping output distinctness.",
+  "baseline": "unrestricted generation (all generators, 10-record per-document cap)",
+  "sample": {
+    "documents": 3
+  },
+  "config": {
+    "cap_per_family_per_doc": 1,
+    "total_cap": 6,
+    "generators": 13
+  },
+  "measurements": {
+    "unrestricted": {
+      "records": 30,
+      "family_counts": {
+        "conversation": 3,
+        "instruction": 6,
+        "preference": 3,
+        "sft_prompt_completion": 15,
+        "tool_use": 3
+      },
+      "family_entropy_bits": 1.961,
+      "distinct_output_share": 0.8333
+    },
+    "diversity_aware": {
+      "records": 15,
+      "family_counts": {
+        "conversation": 3,
+        "instruction": 3,
+        "preference": 3,
+        "sft_prompt_completion": 3,
+        "tool_use": 3
+      },
+      "family_entropy_bits": 2.322,
+      "distinct_output_share": 0.7333
+    }
+  },
+  "findings": "compare family_entropy_bits and distinct_output_share between arms in measurements — the trade-off is the result, not a winner declaration",
+  "failure_cases": "over-tight caps can starve productive families on short documents; the caps here are illustrative, not tuned",
+  "limitations": "Three synthetic documents; entropy differences at this scale demonstrate the mechanism, not an optimal policy. 'Diversity' is operationalized as task-family balance plus output distinctness — semantic diversity is not measured.",
+  "experiment": "exp5_diversity",
+  "recorded_at": "2026-12-29T05:30:17+00:00",
+  "elapsed_seconds": 0.008,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp5_diversity.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}
