@@ -1,23 +1,123 @@
 # Training Data Bot
 
-Training Data Bot helps you turn raw documents into clean training datasets for LLM fine-tuning.
+Turn raw documents into clean, provenance-tracked, training-ready datasets for LLM fine-tuning — deterministic and offline by default, with optional model providers for real generation.
 
-It supports mixed input sources (PDF, text files, folders, URLs), generates multiple task-style examples, scores quality, and exports the result in common formats.
+The pipeline: **ingest → clean → deduplicate → generate → evaluate → split → export**, with every removal recorded and every export schema-validated.
+
+```
+sources ──▶ ingest ──▶ clean ──▶ dedup (exact + MinHash/LSH) ──▶ generate
+                                                                     │
+  dataset card + manifest ◀── export (validated) ◀── split ◀── evaluate (multi-dimensional)
+```
+
+## What it does
+
+- **Ingests** PDF, TXT, MD, HTML, CSV, JSON, JSONL, Parquet, DOCX (extra), directories, authorized web pages (SSRF-hardened), and Hugging Face datasets (extra) — every document carries a content hash, license/permission metadata and processing history.
+- **Cleans** with script-safe normalization (Bengali ZWJ/ZWNJ preserved), measured repetition/corruption signals, and language identification that reports scripts instead of guessing. Language filtering is opt-in — minority-language documents are never dropped by default.
+- **Deduplicates** exactly (content hashes) and approximately (MinHash + LSH with verified clustering); precision/recall measured against a labeled corpus (see `experiments/`).
+- **Generates** 13 deterministic, grounded task types: quote-QA, cloze, continuation, entity extraction, classification, extractive summary, code explanation, multi-turn, tool-use (real local tool execution), preference pairs with a stated ordering rule, unanswerable, refusal, error correction. Optional OpenAI-compatible/HF providers enforce budgets, timeouts and typed errors.
+- **Evaluates** on nine transparent dimensions (schema validity, completeness, groundedness, instruction compliance, length sanity, linguistic quality, provenance completeness, lexical safety floor, privacy risk) — every score states its basis and limitations. No fabricated metrics.
+- **Splits** train/validation/test with whole source groups and near-duplicate clusters kept together (seeded, deterministic), audited for identity/group/n-gram leakage. Temporal and domain-aware strategies included.
+- **Exports** validated trainer formats mirroring the TRL contract: language-modeling, prompt-completion, conversational, tool-use, preference (explicit/implicit), unpaired preference, prompt-only — as JSONL/JSON/CSV/Parquet plus a `datasets.load_dataset`-ready layout. Invalid records are never written.
+- **Governs** with PII/secret detection (Luhn-validated cards, replace/mask/hash redaction), sensitivity classification with an external-provider boundary, a hash-chained audit log, retention policies, transitive source deletion, content-addressed dataset versions, manifests, Datasheets-mapped dataset cards, and an export approval gate (reviewed, or explicitly recorded override — never silent).
+- **Studio**: a local-first static app (`studio/index.html`) with nine views — pipeline builder, dataset explorer, quality dashboard, human review, preference annotation, lineage, split inspector, export manager, research dashboard. Your data files never leave the browser.
+
+## Quickstart (no cost, fully offline)
+
+```bash
+pip install -e .
+training-data-bot quickstart --out-dir runs/quickstart
+```
+
+That single command runs the whole pipeline on the bundled synthetic corpus and writes records, a pipeline report, a quality report, a split audit (asserted clean), validated exports for every family, a `datasets`-ready layout, a manifest, a dataset card and an explicit release-approval record.
+
+The 13-step version, command by command:
+
+```bash
+training-data-bot ingest datasets/synthetic/cleaning --out output/documents.jsonl
+training-data-bot clean --in-path output/documents.jsonl --out output/cleaned.jsonl
+training-data-bot deduplicate --in-path output/cleaned.jsonl --out output/deduped.jsonl
+training-data-bot generate --in-path output/deduped.jsonl --out output/records.jsonl
+training-data-bot evaluate --in-path output/records.jsonl --report output/quality.json
+training-data-bot split --in-path output/records.jsonl --seed 0
+training-data-bot export --in-path output/records.jsonl --out-dir output/exports
+training-data-bot manifest --in-path output/records.jsonl --out output/manifest.json
+training-data-bot inspect --in-path output/records.jsonl
+```
+
+## Real model providers (optional)
+
+The core pipeline never calls a model. To use a real provider:
+
+```bash
+export TRAINING_DATA_BOT_API_BASE="https://router.huggingface.co/v1"   # or any OpenAI-compatible endpoint
+export HUGGING_FACE_HUB_TOKEN="hf_..."                                  # or TRAINING_DATA_BOT_API_KEY
+export TRAINING_DATA_BOT_MODEL="meta-llama/Llama-3.1-8B-Instruct"      # required: there is no default model
+```
+
+Credentials are never hardcoded or logged; calls are budget-capped (OWASP LLM10), retried only for transient classes, and surface typed errors with status and body. Sensitive documents never leave the local pipeline without explicit authorization.
+
+## Research experiments
+
+Seven executed, reproducible experiments under `experiments/` (results recorded by the runs themselves — see `experiments/README.md` for the measured numbers):
+
+1. Exact vs MinHash+LSH deduplication (precision/recall/memory)
+2. Quality filtering: retention, false rejections, defect catch
+3. Random vs group-aware splitting: measured cross-split contamination
+4. Grounded vs unconstrained generation: degenerate-answer rates
+5. Diversity-aware sampling: coverage entropy vs yield trade-off
+6. Bengali vs English pipeline symmetry (ZWJ/ZWNJ preservation verified)
+7. Curation vs downstream model perplexity (from-scratch bigram, honest toy-scale scope)
+
+## Repository layout
+
+```
+training_data_bot/     core, sources, preprocessing, deduplication, generation,
+                       evaluation, annotation, governance, lineage, splitting,
+                       exporters, cli — plus the legacy async API (preserved)
+tests/                 200+ tests (unit, integration, end-to-end CLI, studio)
+experiments/           the research laboratory with recorded results
+benchmarks/            author-labeled quality benchmark
+datasets/synthetic/    original EN+BN fixture corpora with dedup ground truth
+studio/                Training Data Studio (static, local-first)
+docs/                  recovery report, gap register, research notes
+```
+
+## Honest scope
+
+- Deterministic generation and evaluation are heuristics, labeled as such — not model or human judgments.
+- The legacy `AIClient`/`DecodoClient` placeholders are preserved for interface compatibility; real providers are the optional path above.
+- Experiments are mechanism demonstrations on synthetic corpora, not corpus-scale evidence (the relevant literature is cited in `docs/research-notes.md`).
+- Automated redaction reduces risk; it does not guarantee anonymization.
 
 ---
 
-## Why this project is useful
+## How the project works (pipeline)
 
-People often have useful content spread across manuals, notes, web pages, and internal docs, but that content is not ready for model training.
+The main orchestrator is `TrainingDataBot`. It runs this workflow:
 
-This project helps by:
+1. **Load documents**
+  - `UnifiedLoader` detects input type and routes to:
+    - `PDFLoader`
+    - `DocumentLoader`
+    - `WebLoader`
 
-1. **Collecting content automatically** from files, directories, and websites.
-2. **Converting content into training examples** (QA, classification, summarization).
-3. **Filtering low-quality examples** using quality scoring.
-4. **Exporting a dataset** in JSONL/JSON/CSV for downstream ML workflows.
+2. **Preprocess text**
+  - `TextPreprocessor` chunks each document into overlapping text segments.
 
-In simple terms: it saves time and gives teams a repeatable pipeline instead of manual copy-paste dataset creation.
+3. **Generate training tasks**
+  - `TaskManager` applies task generators:
+    - QA generation
+    - Classification
+    - Summarization
+
+4. **Evaluate quality**
+  - `QualityEvaluator` scores dataset quality and returns a `QualityReport`.
+  - Optional quality filtering removes weaker examples.
+
+5. **Export dataset**
+  - `DatasetExporter` writes output as `jsonl`, `json`, or `csv`.
+  - Optional split export for train/validation/test.
 
 ---
 
@@ -177,13 +277,14 @@ artifact it actually wrote.
 from training_data_bot import TrainingDataBot
 ```
 
-Main methods:
+Main methods (legacy async API, preserved):
 
 - `load_documents(...)`
 - `process_documents(...)`
 - `evaluate_dataset(...)`
 - `export_dataset(...)`
 - `get_statistics()`
+- `run_pipeline(sources, out_dir)` — modern one-call surface producing records + full artifact set
 
 ---
 
@@ -221,14 +322,9 @@ Main methods:
 
 ## Notes
 
-- **The AI and Decodo clients are placeholders.** `AIClient` and `DecodoClient` are
-  empty stubs kept for interface compatibility; no model API calls are made.
-- **Generation and evaluation are deterministic and tutorial-oriented.** Training
-  examples are produced by fixed local heuristics, and quality scores are simple
-  deterministic heuristics — they are not model judgments.
-- The verified capability gaps this project is closing are tracked in
-  [docs/gap-register.md](docs/gap-register.md); what changed and when is recorded in
-  [CHANGELOG.md](CHANGELOG.md).
+- **The AI and Decodo clients are placeholders** (kept for interface compatibility); no model API calls are made out of the box — the optional provider path is above.
+- **Deterministic generation and evaluation are heuristics** — labeled as such everywhere, never presented as model or human judgment.
+- Capability status — implemented / tested / measured / planned / blocked — is tracked per item in [docs/gap-register.md](docs/gap-register.md); what changed and when is in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
