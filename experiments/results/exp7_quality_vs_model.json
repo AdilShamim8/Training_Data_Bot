@@ -8,6 +8,13 @@
     "unfiltered_documents": 62
   },
   "seed": 0,
+  "seed_variance_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
   "config": {
     "model": "add-k smoothed bigram, trained from scratch",
     "smoothing_k": 0.01,
@@ -34,13 +41,54 @@
       "heldout_perplexity": 261.051
     }
   },
-  "findings": "perplexity deltas between arms are the measured result; check measurements.heldout_perplexity across arms",
+  "seed_variance": {
+    "unfiltered": {
+      "perplexities": [
+        311.929,
+        383.25,
+        351.356,
+        347.832,
+        309.708
+      ],
+      "mean": 340.8,
+      "min": 309.708,
+      "max": 383.25,
+      "spread": 73.5
+    },
+    "deduplicated": {
+      "perplexities": [
+        275.667,
+        331.487,
+        305.405,
+        301.011,
+        273.714
+      ],
+      "mean": 297.5,
+      "min": 273.714,
+      "max": 331.487,
+      "spread": 57.8
+    },
+    "deduplicated_quality_filtered": {
+      "perplexities": [
+        261.051,
+        335.592,
+        288.958,
+        301.908,
+        259.106
+      ],
+      "mean": 289.3,
+      "min": 259.106,
+      "max": 335.592,
+      "spread": 76.5
+    }
+  },
+  "findings": "Across five corpus seeds: deduplication beats the unfiltered arm in 5/5 seeds (mean 340.8 -> 297.5 ppl), but the additional quality-filter step beats deduplication alone in only 3/5 seeds (mean 297.5 -> 289.3) — the within-arm seed spread (58-77 ppl) is comparable to the between-arm deltas, so at this toy scale the dedup effect is consistent while the extra filtering step is within seed noise. Check measurements and seed_variance.",
   "failure_cases": "n-gram models cannot capture syntax or long-range structure; effects here are distributional only",
-  "limitations": "Toy-scale demonstration on a controlled synthetic corpus with a from-scratch bigram model: this tests that curation changes downstream model behavior, NOT that dedup improves LLMs. Corpus-scale evidence for the latter is Lee et al. 2022 (see docs/research-notes.md).",
+  "limitations": "Toy-scale demonstration on a controlled synthetic corpus with a from-scratch bigram model: this tests that curation changes downstream model behavior, NOT that dedup improves LLMs. The seed-variance arm shows the between-arm deltas sit within seed-to-seed spread for the weaker comparison, so single-seed claims from experiments at this scale would be overclaiming. Corpus-scale evidence for dedup effects is Lee et al. 2022 (see docs/research-notes.md).",
   "experiment": "exp7_quality_vs_model",
-  "recorded_at": "2026-12-29T05:29:36+00:00",
-  "elapsed_seconds": 0.002,
-  "source_commit": "ed53bd0",
+  "recorded_at": "2026-12-29T05:49:10+00:00",
+  "elapsed_seconds": 0.011,
+  "source_commit": "8ffee13",
   "reproduction": "python experiments/exp7_quality_vs_model.py",
   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
 }
