@@ -45,7 +45,13 @@ class BaseLoader(ABC):
         return DocumentType(suffix)
 
     def create_document(self, title: str, content: str, source: Union[str, Path], doc_type: DocumentType, **kwargs) -> Document:
-        """Document Creation Factory."""
+        """Document Creation Factory.
+
+        Extra keyword arguments are captured into ``Document.metadata``. The
+        previous version passed them straight into the pydantic constructor,
+        which silently dropped unknown fields (GAP-005) — loader provenance
+        such as ``extraction_method`` never reached the caller.
+        """
         return Document(
             id=uuid4(),
             title=title,
@@ -55,5 +61,5 @@ class BaseLoader(ABC):
             word_count=len(content.split()),
             char_count=len(content),
             created_at=datetime.utcnow(),
-            **kwargs
+            metadata=dict(kwargs),
         )
