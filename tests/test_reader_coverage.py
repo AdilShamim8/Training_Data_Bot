@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from training_data_bot.core.exceptions import DocumentLoadError
-from training_data_bot.sources.readers import DocumentLoader, HFReader
+from training_data_bot.sources.document import DocumentLoader
+from training_data_bot.sources.readers import HFReader
 
 
 def test_docx_loader_via_legacy_loader(tmp_path):
