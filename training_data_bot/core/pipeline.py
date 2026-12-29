@@ -33,6 +33,21 @@ class PipelineDocument:
     def item_key(self) -> str:
         return self.provenance.document_id
 
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "content": self.content,
+            "provenance": self.provenance.to_dict(),
+            "metadata": self.metadata,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "PipelineDocument":
+        return cls(
+            content=data["content"],
+            provenance=DocumentProvenance.from_dict(data["provenance"]),
+            metadata=dict(data.get("metadata", {})),
+        )
+
     @classmethod
     def from_text(cls, content: str, source_location: str, **provenance_kwargs: Any) -> "PipelineDocument":
         return cls(
