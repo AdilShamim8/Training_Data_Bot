@@ -1,0 +1,31 @@
+{
+  "research_question": "Do source-grounded generators and the legacy unconstrained generators differ in verbatim source support and degenerate-answer rate on the same documents?",
+  "hypothesis": "The grounded arm produces answers that are verbatim source sentences; the legacy arm produces answers that are prefixes of the input passage (supported by the document but degenerate as answers).",
+  "baseline": "legacy QA/summarization generators (truncated-passage answers)",
+  "sample": {
+    "grounded_records": 2,
+    "legacy_records": 4,
+    "document": "fixtures/en_standards.txt"
+  },
+  "measurements": {
+    "grounded": {
+      "records": 2,
+      "verbatim_source_support": 1.0,
+      "degenerate_answer_rate": 0.0
+    },
+    "legacy": {
+      "records": 4,
+      "verbatim_source_support": 1.0,
+      "degenerate_answer_rate": 1.0
+    }
+  },
+  "findings": "verbatim support is high in both arms because both quote the document; the arms separate on degeneracy — the legacy answer restates part of the prompt instead of answering it",
+  "failure_cases": "grounded generation is limited to records its evidence rules can satisfy: documents without repeated distinctive terms produce no quote-QA examples (a coverage cost, not a correctness cost)",
+  "limitations": "Two deterministic implementations on one document family; 'degenerate' is operationalized as 'completion is contained in the prompt', a lexical definition. Neither arm involves a language model, so nothing here measures hallucination.",
+  "experiment": "exp4_grounding",
+  "recorded_at": "2026-12-29T05:30:16+00:00",
+  "elapsed_seconds": 0.0,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp4_grounding.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}
