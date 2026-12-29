@@ -35,14 +35,25 @@ class BaseLoader(ABC):
         return [res for res in results if isinstance(res, Document)]
 
     def get_document_type(self, source: Union[str, Path]) -> DocumentType:
-        """Format Detection."""
+        """Format Detection.
+
+        GAP-022: unknown suffixes now raise the documented ``DocumentLoadError``
+        instead of leaking a bare ``ValueError`` from enum coercion.
+        """
         source_str = str(source)
         if source_str.startswith('http'):
             return DocumentType.URL
-        
+
         source_path = Path(source)
         suffix = source_path.suffix.lower().strip('.')
-        return DocumentType(suffix)
+        try:
+            return DocumentType(suffix)
+        except ValueError:
+            supported = ", ".join(t.value for t in DocumentType)
+            raise DocumentLoadError(
+                f"Unsupported document format: '.{suffix}' (supported: {supported})",
+                file_path=source_str,
+            )
 
     def create_document(self, title: str, content: str, source: Union[str, Path], doc_type: DocumentType, **kwargs) -> Document:
         """Document Creation Factory.

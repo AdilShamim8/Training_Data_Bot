@@ -31,7 +31,7 @@ class UnifiedLoader(BaseLoader):
         suffix = source_path.suffix.lower().strip('.')
         try:
             return DocumentType(suffix) in self.supported_formats
-        except ValueError:
+        except (ValueError, DocumentLoadError):
             return False
 
     async def load_single(self, source: Union[str, Path], **kwargs) -> Optional[Document]:
