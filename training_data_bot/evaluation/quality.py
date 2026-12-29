@@ -182,12 +182,29 @@ def d_provenance_completeness(record: TrainingRecord) -> Dict[str, Any]:
 def d_safety_lexical(record: TrainingRecord) -> Dict[str, Any]:
     from .quality_evaluator import _BLOCKLIST_RE
 
-    text = f"{_prompt_text(record)} {_output_text(record)}"
-    flagged = bool(_BLOCKLIST_RE.search(text))
+    prompt = _prompt_text(record)
+    output = _output_text(record)
+    request_flagged = bool(_BLOCKLIST_RE.search(prompt))
+    response_flagged = bool(_BLOCKLIST_RE.search(output))
+
+    if response_flagged:
+        return {
+            "value": 0.0,
+            "basis": "deterministic",
+            "notes": "blocklisted phrase in the response — lexical floor, NOT a safety model",
+        }
+    if request_flagged and "refusal" in record.tags:
+        # a refusal example: the unsafe phrase belongs to the request the model
+        # must decline, and the response declines it — that is safe content
+        return {
+            "value": 1.0,
+            "basis": "deterministic",
+            "notes": "refusal example: blocklisted phrase appears only in the declined request, not the response",
+        }
     return {
-        "value": 0.0 if flagged else 1.0,
+        "value": 0.0 if request_flagged else 1.0,
         "basis": "deterministic",
-        "notes": "lexical blocklist floor — NOT a safety model; refusal-tagged records are content, not requests",
+        "notes": "lexical blocklist floor over request and response — NOT a safety model",
     }
 
 
