@@ -10,6 +10,19 @@ class WebLoader(BaseLoader):
     def __init__(self):
         super().__init__()
         self.supported_formats = [DocumentType.URL]
+        import warnings
+
+        warnings.warn(
+            "Legacy WebLoader fetches URLs without the SSRF protections of the "
+            "modern engine. For untrusted URLs use the hardened fetcher "
+            "(training_data_bot.sources.readers.WebFetcher via IngestStage). "
+            "This loader is retained for API compatibility.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+    def __init__(self):
+        super().__init__()
+        self.supported_formats = [DocumentType.URL]
 
     async def load_single(self, source: str, **kwargs) -> Document:
         if not source.startswith(('http://', 'https://')):
