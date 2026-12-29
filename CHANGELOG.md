@@ -51,8 +51,11 @@ training-data engineering platform. Baseline `48b4b0b` → this release.
 - **Splitting** — seeded source-group-aware assignment, cross-split audit
   (identity/group/8-gram), temporal and domain-aware strategies.
 - **CLI** — `training-data-bot` with ingest/clean/generate/evaluate/
-  deduplicate/split/export/inspect/manifest/quickstart; quickstart runs the
-  full offline no-cost pipeline end to end.
+  deduplicate/split/export/inspect/manifest/quickstart, plus `verify`
+  (records vs manifest, nonzero exit on drift), `overlap` (n-gram
+  contamination flags against a reference file) and `apply-review` (stamp
+  review-log verdicts onto records with disagreement surfacing);
+  quickstart runs the full offline no-cost pipeline end to end.
 - **Training Data Studio** — nine-view local-first static app (pipeline
   builder, explorer, quality dashboard, review, preference annotation,
   lineage, split inspector, export manager, research dashboard); your data
@@ -60,8 +63,18 @@ training-data engineering platform. Baseline `48b4b0b` → this release.
 - **Research laboratory** — 7 executed experiments with recorded measured
   results (dedup P/R, filtering retention/false-rejections, leakage,
   grounding degeneracy, diversity trade-off, multilingual symmetry, curation
-  vs bigram-LM perplexity) and stated limitations.
-- **Tests + CI** — 205 tests; GitHub Actions matrix (Python 3.10–3.12)
+  vs bigram-LM perplexity with a five-seed variance arm) and stated
+  limitations.
+- **Reliability** — content-keyed checkpointing with crash-resume proven
+  across store instances; `run_pipeline` byte-deterministic for fixed
+  sources+seed (regression-tested).
+- **Manifest verification** — recompute hash/count/composition from records
+  and name every mismatch against the manifest.
+- **Examples** — six runnable scripts covering the main workflows
+  (`examples/`), all executed in-session.
+- **Docs** — SECURITY.md (boundary table + caveats), CONTRIBUTING.md
+  (trust rules + stage-authoring guide), docs/architecture.md, ROADMAP.md.
+- **Tests + CI** — 230 tests; GitHub Actions matrix (Python 3.10–3.12)
   running the suite and the quickstart with artifact assertions.
 - **Docs** — verified recovery report, 28-gap register with closure
   evidence, research notes mapping every inspected source to its design
@@ -72,19 +85,21 @@ training-data engineering platform. Baseline `48b4b0b` → this release.
   GAP-004 (placeholder-text training examples), GAP-005 (dropped loader
   metadata), GAP-006 (fabricated bias/toxicity constants; overall score
   could exceed 1.0 via length_ratio), GAP-019 (degenerate prefix answers),
-  GAP-022 (bare ValueError), GAP-002/015 (Windows-only paths, unsupported
-  "enterprise" claims), GAP-001 (committed bytecode), GAP-020 (mandatory
-  optional deps).
+  GAP-021 (deprecated `utcnow` routed through a warning shim that preserves
+  values), GAP-022 (bare ValueError), GAP-002/015 (Windows-only paths,
+  unsupported "enterprise" claims), GAP-001 (committed bytecode),
+  GAP-020 (mandatory optional deps).
 
 ### Known limitations (stated, not hidden)
 - The legacy async API and placeholder clients remain for compatibility;
-  the legacy `WebLoader` is not SSRF-hardened (the modern fetcher is).
-- Legacy `datetime.utcnow()` usage (deprecated) persists in preserved
-  baseline code paths (GAP-021, open at P3).
+  the legacy `WebLoader` is not SSRF-hardened (the modern fetcher is) and
+  now warns at instantiation.
 - Deterministic quality/safety dimensions are heuristics with stated
   limitations; redaction never guarantees anonymization; experiments are
-  mechanism demonstrations at synthetic-corpus scale.
-- CI has not yet run on GitHub (first run occurs on push of this branch).
+  mechanism demonstrations at synthetic-corpus scale — the Exp 7
+  five-seed arm shows the weaker comparison sitting within seed spread.
+- CI had not yet run on GitHub when this entry was written; the first run
+  fires on the branch push that carries it.
 
 ## [0.1.0] — baseline (`48b4b0b`)
 
