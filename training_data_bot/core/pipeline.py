@@ -180,27 +180,32 @@ class PipelineRunner:
             context.logger.event("pipeline_started", stage="", stages=[s.name for s in self.stages])
 
         current: List[Any] = list(documents)
-        seen_hashes = set()
-        deduped: List[PipelineDocument] = []
-        duplicate_entries: List[RemovalEntry] = []
-        for document in current:
-            digest = document.provenance.content_hash
-            if digest in seen_hashes:
-                duplicate_entries.append(
-                    RemovalEntry(
-                        item_id=document.item_key,
-                        stage="ingestion-dedup",
-                        reason="duplicate_input",
-                        detail="identical content hash already ingested in this run",
-                        evidence={"content_hash": digest},
+        if self.stages[0].input_kind == "sources":
+            # IngestStage consumes raw source specs and performs its own
+            # spec-level dedup and failure ledgering.
+            pass
+        else:
+            seen_hashes = set()
+            deduped: List[PipelineDocument] = []
+            duplicate_entries: List[RemovalEntry] = []
+            for document in current:
+                digest = document.provenance.content_hash
+                if digest in seen_hashes:
+                    duplicate_entries.append(
+                        RemovalEntry(
+                            item_id=document.item_key,
+                            stage="ingestion-dedup",
+                            reason="duplicate_input",
+                            detail="identical content hash already ingested in this run",
+                            evidence={"content_hash": digest},
+                        )
                     )
-                )
-            else:
-                seen_hashes.add(digest)
-                deduped.append(document)
-        if duplicate_entries:
-            report.ledger.extend(duplicate_entries)
-        current = deduped
+                else:
+                    seen_hashes.add(digest)
+                    deduped.append(document)
+            if duplicate_entries:
+                report.ledger.extend(duplicate_entries)
+            current = deduped
 
         for stage in self.stages:
             if context.logger:
