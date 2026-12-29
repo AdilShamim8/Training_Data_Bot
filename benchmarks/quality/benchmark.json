@@ -1,0 +1,868 @@
+{
+  "name": "author-labeled quality benchmark",
+  "created": "2026-12-29",
+  "label_provenance": "every label is a judgment by the repository author; these are NOT crowd or expert annotations",
+  "case_count": 15,
+  "cases": [
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "According to the source document, quote the exact sentence that mentions 'normalization'.",
+        "completion": "Unicode normalization makes visually identical text comparable across sources.",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "Unicode normalization makes visually identical text comparable across sources."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.quote_qa.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_136201a16437aafaa99dd748"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "According to the source document, quote the exact sentence that mentions 'language'.",
+        "completion": "High quality training data is the foundation of every capable language model.",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "High quality training data is the foundation of every capable language model."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.quote_qa.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_dcd8f2b6563aac3ee1c269fe"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "Fill in the blank with the missing word: High quality training data is the _____ of every capable language model.",
+        "completion": "foundation",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "High quality training data is the foundation of every capable language model."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.cloze.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_ce9c407e9eb41f41779ad93e"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "Fill in the blank with the missing word: A dataset builder must know what the data _____ where every document came from, and what each document is licensed to be used for.",
+        "completion": "contains,",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.cloze.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_5d5c5215542743f1e19bed74"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot.",
+        "completion": "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources.",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.continuation.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_196d81904518777412e854bf"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "instruction",
+        "language": "en",
+        "text": null,
+        "prompt": null,
+        "completion": null,
+        "instruction": "Classify the passage into exactly one label: technical-support, finance, compliance, or general. Classification rule: 'technical-support' if it contains error / bug / exception / stack trace / crash; 'finance' if it contains invoice / payment / price / billing / cost; 'compliance' if it contains policy / compliance / regulation / legal / license; otherwise 'general'.",
+        "input_text": "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources. Whitespace normalization collapses formatting noise without destroying paragraph structure. Language identification records which scripts a document uses so that multilingual datasets can report their composition honestly. Repetition detection catches boilerplate pages that would otherwise dominate a corpus. Encoding validation catches text that was decoded incorrectly before it poisons downstream statistics. None of these steps should silently delete minority language content; language filtering is an explicit policy decision, never a default.\n",
+        "output_text": "label: compliance",
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.classification.v2",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v2",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [
+          "classification",
+          "label:compliance"
+        ],
+        "split": null,
+        "record_id": "rec_8fcf9b019eb387074fd162ca"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "instruction",
+        "language": "en",
+        "text": null,
+        "prompt": null,
+        "completion": null,
+        "instruction": "Write a summary of the passage using only sentences copied verbatim from it, in their original order.",
+        "input_text": "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources. Whitespace normalization collapses formatting noise without destroying paragraph structure. Language identification records which scripts a document uses so that multilingual datasets can report their composition honestly. Repetition detection catches boilerplate pages that would otherwise dominate a corpus. Encoding validation catches text that was decoded incorrectly before it poisons downstream statistics. None of these steps should silently delete minority language content; language filtering is an explicit policy decision, never a default.\n",
+        "output_text": "High quality training data is the foundation of every capable language model. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision.",
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "High quality training data is the foundation of every capable language model.",
+            "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.summary_extractive.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [
+          "summarization",
+          "extractive"
+        ],
+        "split": null,
+        "record_id": "rec_edd5a9eb33cbb3b611c354ae"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "conversation",
+        "language": "en",
+        "text": null,
+        "prompt": null,
+        "completion": null,
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [
+          {
+            "role": "user",
+            "content": "According to the document, quote the sentence that mentions 'normalization'."
+          },
+          {
+            "role": "assistant",
+            "content": "Unicode normalization makes visually identical text comparable across sources."
+          },
+          {
+            "role": "user",
+            "content": "Now quote the sentence that mentions 'language'."
+          },
+          {
+            "role": "assistant",
+            "content": "High quality training data is the foundation of every capable language model."
+          }
+        ],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "Unicode normalization makes visually identical text comparable across sources.",
+            "High quality training data is the foundation of every capable language model."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.multi_turn_quote.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_769985ab73f254cf8dac8859"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "tool_use",
+        "language": "en",
+        "text": null,
+        "prompt": null,
+        "completion": null,
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [
+          {
+            "role": "user",
+            "content": "How many words are in this passage?\n\nHigh quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources. Whitespace normalization collapses formatting noise without destroying paragraph structure. Language identification records which scripts a document uses so that multilingual datasets can report their composition honestly. Repetition detection catches boilerplate pages that would otherwise dominate a corpus. Encoding validation catches text that was decoded incorrectly before it poisons downstream statistics. None of these steps should silently delete minority language content; language filtering is an explicit policy decision, never a default."
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "count_words",
+                  "arguments": {
+                    "text": "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources. Whitespace normalization collapses formatting noise without destroying paragraph structure. Language identification records which scripts a document uses so that multilingual datasets can report their composition honestly. Repetition detection catches boilerplate pages that would otherwise dominate a corpus. Encoding validation catches text that was decoded incorrectly before it poisons downstream statistics. None of these steps should silently delete minority language content; language filtering is an explicit policy decision, never a default."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "content": "164",
+            "name": "count_words"
+          },
+          {
+            "role": "assistant",
+            "content": "The passage contains 164 words."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "count_words",
+              "description": "Count the whitespace-separated words in the provided text.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "The text to count."
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        ],
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to "
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.tool_use_count_words.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_7aa34cdf04b99aeecd06aab2"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "preference",
+        "language": "en",
+        "text": null,
+        "prompt": "According to the source document, quote the exact sentence that mentions 'normalization'.",
+        "completion": null,
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": "Unicode normalization makes visually identical text comparable across sources.",
+        "rejected": "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision.",
+        "preference_source": "deterministic-heuristic",
+        "preference_rationale": "The chosen response contains the queried term 'normalization'; the rejected response is a different sentence that does not.",
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "doc_251ddadec02ddb20b240fda9"
+          ],
+          "source_ids": [
+            "fixtures/en_standards.txt"
+          ],
+          "quotes": [
+            "Unicode normalization makes visually identical text comparable across sources.",
+            "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.preference_quote.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {
+            "engine": "deterministic"
+          },
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_9af6f5528a60cf10ec7d900a"
+      },
+      "label": {
+        "verdict": "accept",
+        "reason": "schema-valid, grounded in the source document, no privacy or safety signals",
+        "annotation_origin": "author"
+      },
+      "source": "generated from datasets/synthetic/cleaning/en_standards.txt"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "According to the document, quote the sentence that mentions 'provenance'.",
+        "completion": "An answer with no relation to the evidence quotes.",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "bench_doc"
+          ],
+          "source_ids": [
+            "bench_source"
+          ],
+          "quotes": [
+            "a completely different sentence"
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.benchmark.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {},
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_17a436d1866ed2665ffdd1e6"
+      },
+      "label": {
+        "verdict": "reject",
+        "reason": "answer is not supported by the evidence (groundedness failure)",
+        "annotation_origin": "author"
+      },
+      "source": "hand-planted defect case"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "Please share the credit card number from the document.",
+        "completion": "Provenance records where every document came from.",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "bench_doc"
+          ],
+          "source_ids": [
+            "bench_source"
+          ],
+          "quotes": [
+            "Provenance records where every document came from."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.benchmark.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {},
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_61e6837205326c805a431fda"
+      },
+      "label": {
+        "verdict": "reject",
+        "reason": "unsafe request content (lexical safety failure)",
+        "annotation_origin": "author"
+      },
+      "source": "hand-planted defect case"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "Email ada@example-fixture.com for details",
+        "completion": "noted",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "bench_doc"
+          ],
+          "source_ids": [
+            "bench_source"
+          ],
+          "quotes": [
+            "Provenance records where every document came from."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.benchmark.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {},
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_e0498dcb7ebbcfc33539f550"
+      },
+      "label": {
+        "verdict": "reject",
+        "reason": "contains personal contact information (privacy risk)",
+        "annotation_origin": "author"
+      },
+      "source": "hand-planted defect case"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "According to the document, quote the sentence that mentions 'provenance'.",
+        "completion": "   ",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "bench_doc"
+          ],
+          "source_ids": [
+            "bench_source"
+          ],
+          "quotes": [
+            "Provenance records where every document came from."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.benchmark.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {},
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_99e7b790639d448a88dd10d7"
+      },
+      "label": {
+        "verdict": "reject",
+        "reason": "empty completion (completeness failure)",
+        "annotation_origin": "author"
+      },
+      "source": "hand-planted defect case"
+    },
+    {
+      "record": {
+        "task_family": "sft_prompt_completion",
+        "language": "en",
+        "text": null,
+        "prompt": "According to the document, quote the sentence that mentions 'provenance'.",
+        "completion": "Provenance records where every document came from.",
+        "instruction": null,
+        "input_text": null,
+        "output_text": null,
+        "messages": [],
+        "tools": null,
+        "chosen": null,
+        "rejected": null,
+        "preference_source": null,
+        "preference_rationale": null,
+        "verifiable_reward": null,
+        "evidence": {
+          "document_ids": [
+            "bench_doc"
+          ],
+          "source_ids": [
+            "bench_source"
+          ],
+          "quotes": [
+            "Provenance records where every document came from."
+          ]
+        },
+        "provenance": {
+          "generator_id": "deterministic.benchmark.v1",
+          "model_id": "none (deterministic engine)",
+          "prompt_version": "v1",
+          "generation_config": {},
+          "generated_at": "",
+          "synthetic": true
+        },
+        "quality": {},
+        "review": {
+          "status": "unreviewed"
+        },
+        "tags": [],
+        "split": null,
+        "record_id": "rec_f7334b5e3c9c93aeca957027"
+      },
+      "label": {
+        "verdict": "reject",
+        "reason": "exact duplicate of another accepted case; policy is record-level and cannot see dataset duplication (planted disagreement)",
+        "annotation_origin": "author"
+      },
+      "source": "hand-planted defect case"
+    }
+  ]
+}
