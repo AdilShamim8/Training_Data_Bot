@@ -25,6 +25,7 @@ from urllib.parse import urlparse
 from .base import RawDocument, SourceReader
 from .html_reader import HTMLReader
 from ...core.exceptions import DocumentLoadError
+from ...core.resilience import RetryPolicy
 
 ALLOWED_SCHEMES = {"http", "https"}
 ALLOWED_PORTS: Set[int] = {80, 443}
@@ -97,6 +98,7 @@ class WebFetcher(SourceReader):
         allowed_ports: Optional[Set[int]] = None,
         allow_private: bool = False,
         user_agent: str = "TrainingDataBot/0.2 (+research ingestion)",
+        retry_policy: Optional["RetryPolicy"] = None,
     ):
         self.timeout = timeout
         self.max_bytes = max_bytes
@@ -104,6 +106,13 @@ class WebFetcher(SourceReader):
         self.allowed_ports = set(allowed_ports or ALLOWED_PORTS)
         self.allow_private = allow_private
         self.user_agent = user_agent
+        # transient transport failures are retried with backoff; policy
+        # refusals (FetchBlockedError) and auth errors are never retried
+        self.retry_policy = retry_policy or RetryPolicy(
+            max_attempts=3,
+            backoff_seconds=0.25,
+            retry_on=(ConnectionError, TimeoutError),
+        )
         self._html_reader = HTMLReader()
 
     def supports(self, source: str) -> bool:
@@ -111,19 +120,27 @@ class WebFetcher(SourceReader):
 
     # ------------------------------------------------------------- fetching
     def fetch(self, url: str) -> Dict[str, Any]:
-        import httpx
+        from ...core.resilience import with_retry
 
         current_url = url
         hops = 0
         history: List[str] = []
         while True:
             url_info = validate_url(current_url, self.allowed_ports, self.allow_private)
-            with httpx.Client(
-                timeout=self.timeout,
-                follow_redirects=False,
-                headers={"User-Agent": self.user_agent},
-            ) as client:
-                response = client.get(current_url)
+
+            def _get(target: str):
+                import httpx
+
+                with httpx.Client(
+                    timeout=self.timeout,
+                    follow_redirects=False,
+                    headers={"User-Agent": self.user_agent},
+                ) as client:
+                    return client.get(target)
+
+            # SSRF refusals and auth failures raise before/inside this call
+            # and are never retried; only transport errors retry.
+            response = with_retry(lambda: _get(current_url), self.retry_policy)
 
             if response.is_redirect:
                 hops += 1
