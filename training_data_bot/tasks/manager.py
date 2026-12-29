@@ -1,6 +1,7 @@
 from typing import Dict, Iterable, List
 
 from .generators import QAGenerator, ClassificationGenerator, SummarizationGenerator
+from ..core.exceptions import UnsupportedTaskTypeError
 from ..models import TaskType, TextChunk
 
 
@@ -22,8 +23,8 @@ class TaskManager:
                 elif task_type == TaskType.SUMMARIZATION:
                     input_text, output_text = self.summarization_generator.generate(chunk.content)
                 else:
-                    input_text = f"Task '{task_type.value}' requested for text: {chunk.content[:300]}"
-                    output_text = "Not implemented task type"
+                    # GAP-004: never emit placeholder text as training data.
+                    raise UnsupportedTaskTypeError(task_type)
 
                 results.append(
                     {
