@@ -15,7 +15,6 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
@@ -24,6 +23,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+license-files = ["LICENSE"]
 dependencies = [
     "pydantic>=2.0.0",
     "httpx>=0.24.0",
@@ -40,6 +40,9 @@ dev = [
     "python-docx>=0.8.11",
     "pyarrow>=14.0.0",
 ]
+
+[project.scripts]
+training-data-bot = "training_data_bot.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["training_data_bot*"]
