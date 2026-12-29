@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Data Studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>Training Data Studio</h1>
+  <p class="tagline">Build, inspect, evaluate and prepare datasets for AI training — locally in your browser.</p>
+  <div class="data-source-bar">
+    <span id="source-indicator" class="badge demo">SYNTHETIC DEMO</span>
+    <span id="source-note" class="source-note"></span>
+    <label class="file-cta">Load your records.jsonl<input type="file" id="file-picker" accept=".jsonl" hidden></label>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Studio views">
+  <button class="tab" role="tab" data-view="pipeline">Pipeline Builder</button>
+  <button class="tab" role="tab" data-view="explorer">Dataset Explorer</button>
+  <button class="tab" role="tab" data-view="quality">Quality Dashboard</button>
+  <button class="tab" role="tab" data-view="review">Human Review</button>
+  <button class="tab" role="tab" data-view="preference">Preference Annotation</button>
+  <button class="tab" role="tab" data-view="lineage">Data Lineage</button>
+  <button class="tab" role="tab" data-view="splits">Split Inspector</button>
+  <button class="tab" role="tab" data-view="export">Export Manager</button>
+  <button class="tab" role="tab" data-view="research">Research Dashboard</button>
+</nav>
+
+<main>
+  <!-- Pipeline Builder -->
+  <section id="view-pipeline" class="view" aria-label="Pipeline Builder">
+    <h2>Pipeline Builder</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Configure a run</h3>
+        <div class="form-row"><label>Min chars <input id="cfg-min-chars" type="number" value="50"></label></div>
+        <div class="form-row"><label>Max examples per document <input id="cfg-max-per-doc" type="number" value="12"></label></div>
+        <div class="form-row"><label>Near-duplicate threshold <input id="cfg-threshold" type="number" step="0.05" value="0.8"></label></div>
+        <div class="form-row"><label>Split seed <input id="cfg-seed" type="number" value="0"></label></div>
+        <div class="form-row">
+          <label>Language filter
+            <select id="cfg-language"><option value="">keep all languages (recommended default)</option><option value="en">en only</option><option value="bn">bn only</option></select>
+          </label>
+        </div>
+        <p class="hint">This builder emits the equivalent CLI command — the pipeline itself runs offline in Python, never in your browser.</p>
+        <pre id="cli-preview" class="cli-preview"></pre>
+      </div>
+      <div class="card">
+        <h3>Last run report (from the loaded data)</h3>
+        <table class="table" id="stage-report-table">
+          <thead><tr><th>Stage</th><th>Kept</th><th>Removed</th><th>Notes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <h4>Removal ledger summary</h4>
+        <table class="table" id="ledger-table"><thead><tr><th>Reason</th><th>Count</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dataset Explorer -->
+  <section id="view-explorer" class="view" aria-label="Dataset Explorer" hidden>
+    <h2>Dataset Explorer</h2>
+    <div class="filters">
+      <select id="filter-family"><option value="">all families</option></select>
+      <select id="filter-language"><option value="">all languages</option></select>
+      <select id="filter-split"><option value="">all splits</option></select>
+      <input id="filter-search" type="search" placeholder="search text…">
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <table class="table record-table" id="record-table">
+          <thead><tr><th>Record</th><th>Family</th><th>Lang</th><th>Split</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="hint" id="explorer-count"></p>
+      </div>
+      <div class="card" id="record-detail"><p class="hint">Select a record to inspect its fields, evidence and provenance.</p></div>
+    </div>
+  </section>
+
+  <!-- Quality Dashboard -->
+  <section id="view-quality" class="view" aria-label="Quality Dashboard" hidden>
+    <h2>Quality Dashboard</h2>
+    <div class="card">
+      <h3>Dimension means <span class="badge deterministic">deterministic measures</span></h3>
+      <div id="quality-chart" class="chart"></div>
+      <p class="hint">All dimensions are deterministic heuristics with stated limitations — none are model or human judgments.</p>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>Quality distributions</h3><div id="quality-dist" class="chart"></div></div>
+      <div class="card">
+        <h3>Duplicates and rejections</h3>
+        <p id="duplicate-share"></p>
+        <div id="rejection-reasons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Human Review -->
+  <section id="view-review" class="view" aria-label="Human Review" hidden>
+    <h2>Human Review</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Review queue <span class="hint">(stratified across families)</span></h3>
+        <div id="review-record"></div>
+        <div class="review-actions">
+          <button data-action="accept" class="btn accept">Accept</button>
+          <button data-action="reject" class="btn reject">Reject</button>
+          <button data-action="request_changes" class="btn">Request changes</button>
+          <button data-action="flag" class="btn">Flag</button>
+        </div>
+        <div class="form-row"><label>Reviewer name <input id="reviewer-name" placeholder="your name"></label></div>
+        <div class="form-row"><label>Comment <input id="review-comment" placeholder="why this verdict"></label></div>
+        <p class="hint">Review actions are stored locally in your browser and can be exported as a JSONL review log. Your name is required — anonymous annotations are refused.</p>
+        <button id="export-reviews" class="btn primary">Export review log (JSONL)</button>
+      </div>
+      <div class="card">
+        <h3>Review coverage</h3>
+        <div id="review-coverage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preference Annotation -->
+  <section id="view-preference" class="view" aria-label="Preference Annotation" hidden>
+    <h2>Preference Annotation</h2>
+    <div class="card" id="preference-compare"></div>
+    <div class="review-actions">
+      <button class="btn accept" id="prefer-chosen">Prefer chosen</button>
+      <button class="btn reject" id="prefer-rejected">Prefer rejected</button>
+    </div>
+    <p class="hint" id="preference-source-note"></p>
+  </section>
+
+  <!-- Data Lineage -->
+  <section id="view-lineage" class="view" aria-label="Data Lineage" hidden>
+    <h2>Data Lineage</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Processing stages (last run)</h3>
+        <ol id="lineage-stages" class="lineage-list"></ol>
+      </div>
+      <div class="card">
+        <h3>Record → source trace</h3>
+        <div id="lineage-record"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split Inspector -->
+  <section id="view-splits" class="view" aria-label="Split Inspector" hidden>
+    <h2>Split Inspector</h2>
+    <div class="grid two">
+      <div class="card"><h3>Split composition</h3><div id="split-chart" class="chart"></div></div>
+      <div class="card">
+        <h3>Cross-split audit <span id="audit-verdict" class="badge"></span></h3>
+        <div id="audit-details"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export Manager -->
+  <section id="view-export" class="view" aria-label="Export Manager" hidden>
+    <h2>Export Manager</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Select and download</h3>
+        <div id="export-families" class="checkbox-list"></div>
+        <div id="export-splits" class="checkbox-list"></div>
+        <p class="hint" id="export-preview"></p>
+        <button id="download-export" class="btn primary">Download selected records (JSONL)</button>
+        <p class="hint">For validated trainer formats (SFT/conversational/preference/prompt-only) use the CLI export command — the exporter schema-validates every record before writing. This in-browser export is a filtered copy for inspection.</p>
+      </div>
+      <div class="card">
+        <h3>Format reference</h3>
+        <table class="table">
+          <thead><tr><th>Trainer</th><th>Format</th><th>Command</th></tr></thead>
+          <tbody>
+            <tr><td>SFTTrainer</td><td>prompt_completion / conversational</td><td><code>training-data-bot export --in-path records.jsonl --out-dir exports/</code></td></tr>
+            <tr><td>DPOTrainer</td><td>preference</td><td><code>training-data-bot export ...</code></td></tr>
+            <tr><td>GRPOTrainer</td><td>prompt_only</td><td><code>training-data-bot export ...</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Dashboard -->
+  <section id="view-research" class="view" aria-label="Research Dashboard" hidden>
+    <h2>Research Dashboard</h2>
+    <p class="hint">Actual measured results from this repository's executed experiments (see <code>experiments/</code>). Limitations travel with the numbers.</p>
+    <div id="experiment-cards" class="grid cards"></div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>Training Data Studio — a static, local-first page: your data files never leave your browser. The demo dataset is synthetic (see <code>studio/generate_demo.py</code>).</p>
+</footer>
+
+<script src="demo/demo-data.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
