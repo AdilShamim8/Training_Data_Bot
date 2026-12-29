@@ -6,6 +6,7 @@ from typing import List, Union
 from uuid import uuid4
 
 from ..models import Document, DocumentType
+from ..core.compat import utcnow_compat
 from ..core.exceptions import DocumentLoadError
 from ..core.logging import get_logger
 
@@ -72,6 +73,6 @@ class BaseLoader(ABC):
             doc_type=doc_type,
             word_count=len(content.split()),
             char_count=len(content),
-            created_at=datetime.utcnow(),
+            created_at=utcnow_compat(),
             metadata=dict(kwargs),
         )

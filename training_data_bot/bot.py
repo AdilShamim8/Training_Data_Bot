@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Union, Any
 from uuid import UUID
 
+from .core.compat import utcnow_compat
 from .core.config import settings
 from .core.logging import get_logger, LogContext
 from .core.exceptions import TrainingDataBotError, ConfigurationError
@@ -116,13 +117,13 @@ class TrainingDataBot:
         quality_threshold = float(kwargs.get("quality_threshold", 0.65))
 
         job = ProcessingJob(
-            name=f"document_processing_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}",
+            name=f"document_processing_{utcnow_compat().strftime('%Y%m%d_%H%M%S')}",
             job_type="document_processing",
             status="running",
             total_items=len(documents),
             processed_items=0,
-            started_at=datetime.utcnow(),
-            estimated_completion=datetime.utcnow() + timedelta(minutes=max(1, len(documents))),
+            started_at=utcnow_compat(),
+            estimated_completion=utcnow_compat() + timedelta(minutes=max(1, len(documents))),
         )
         self.jobs[job.id] = job
 
