@@ -1,0 +1,46 @@
+{
+  "research_question": "Does removing duplicates and degenerate documents change the held-out perplexity of a model trained on the corpus?",
+  "hypothesis": "Duplicate- and repetition-heavy training data concentrates probability mass on repeated patterns, so the curated arms achieve lower perplexity on a clean, diverse held-out set.",
+  "baseline": "unfiltered arm (duplicates + degenerate documents included)",
+  "sample": {
+    "pool_sentences": 20,
+    "eval_sentences": 10,
+    "unfiltered_documents": 62
+  },
+  "seed": 0,
+  "config": {
+    "model": "add-k smoothed bigram, trained from scratch",
+    "smoothing_k": 0.01,
+    "documents_per_arm": {
+      "unfiltered": 62,
+      "deduplicated": 46,
+      "deduplicated_quality_filtered": 40
+    }
+  },
+  "measurements": {
+    "unfiltered": {
+      "training_documents": 62,
+      "training_tokens": 2586,
+      "heldout_perplexity": 311.929
+    },
+    "deduplicated": {
+      "training_documents": 46,
+      "training_tokens": 1914,
+      "heldout_perplexity": 275.667
+    },
+    "deduplicated_quality_filtered": {
+      "training_documents": 40,
+      "training_tokens": 1662,
+      "heldout_perplexity": 261.051
+    }
+  },
+  "findings": "perplexity deltas between arms are the measured result; check measurements.heldout_perplexity across arms",
+  "failure_cases": "n-gram models cannot capture syntax or long-range structure; effects here are distributional only",
+  "limitations": "Toy-scale demonstration on a controlled synthetic corpus with a from-scratch bigram model: this tests that curation changes downstream model behavior, NOT that dedup improves LLMs. Corpus-scale evidence for the latter is Lee et al. 2022 (see docs/research-notes.md).",
+  "experiment": "exp7_quality_vs_model",
+  "recorded_at": "2026-12-29T05:29:36+00:00",
+  "elapsed_seconds": 0.002,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp7_quality_vs_model.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}
