@@ -110,3 +110,32 @@ def test_quickstart_runs_the_whole_pipeline_offline(tmp_path):
 def test_missing_input_is_a_clean_error(tmp_path):
     code = _run("clean", "--in-path", str(tmp_path / "missing.jsonl"), "--out", str(tmp_path / "x.jsonl"))
     assert code == 2
+
+
+def test_apply_review_stamps_verdicts_and_reports_disagreements(tmp_path, capsys):
+    from training_data_bot.annotation import ReviewAction, ReviewStore
+    from training_data_bot.cli import main
+
+    records_path = tmp_path / "records.jsonl"
+    assert main(["ingest", str(CORPUS), "--out", str(tmp_path / "docs.jsonl")]) == 0
+    assert main(["clean", "--in-path", str(tmp_path / "docs.jsonl"), "--out", str(tmp_path / "c.jsonl")]) == 0
+    assert main(["generate", "--in-path", str(tmp_path / "c.jsonl"), "--out", str(records_path)]) == 0
+
+    from training_data_bot.io import load_records
+
+    first_id = load_records(str(records_path))[0].record_id
+
+    store = ReviewStore(tmp_path / "reviews.jsonl")
+    store.append(ReviewAction(record_id=first_id, action="accept", reviewer="ada", comment="grounded"))
+    store.append(ReviewAction(record_id=first_id, action="reject", reviewer="bob", comment="weak evidence"))
+
+    assert main(["apply-review", "--in-path", str(records_path), "--review-log", str(tmp_path / "reviews.jsonl")]) == 0
+    out = capsys.readouterr().out
+    assert "coverage" in out and "disagreement" in out
+
+    restored = load_records(str(records_path))
+    target = next(r for r in restored if r.record_id == first_id)
+    assert target.review["status"] == "rejected"  # latest verdict wins
+    assert target.review["reviewer"] == "bob"
+    others = [r for r in restored if r.record_id != first_id]
+    assert all(r.review["status"] == "unreviewed" for r in others)

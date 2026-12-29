@@ -179,6 +179,32 @@ def cmd_manifest(args) -> int:
     return 0
 
 
+def cmd_apply_review(args) -> int:
+    """Apply a review log (JSONL) to a records file, in place.
+
+    Verdicts are stamped onto their records; coverage is reported; records
+    that were never reviewed keep status unreviewed — nothing is invented.
+    """
+    from .annotation import ReviewAction, ReviewStore
+
+    records = load_records(args.in_path)
+    store = ReviewStore(args.review_log)
+    store.apply_to_records(records)
+
+    save_records(records, args.in_path)
+    summary = store.summary()
+    reviewed = len({action.record_id for action in store.all_actions()})
+    coverage = round(reviewed / len(records), 4) if records else 0.0
+    print(
+        f"applied {summary['total_actions']} review actions over {reviewed} records "
+        f"(coverage {coverage:.0%}); {len(summary['disagreements'])} disagreements surfaced"
+    )
+    if summary["disagreements"]:
+        for disagreement in summary["disagreements"][:5]:
+            print(f"  disagreement on {disagreement['record_id']}: {disagreement['verdicts_by_reviewer']}")
+    return 0
+
+
 def cmd_quickstart(args) -> int:
     """The no-cost, offline, 13-step quickstart: synthetic corpus to release artifacts."""
     out_dir = Path(args.out_dir)
@@ -311,6 +337,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("quickstart", help="run the full no-cost offline pipeline on the synthetic fixtures")
     p.add_argument("--out-dir", dest="out_dir", default="runs/quickstart")
     p.set_defaults(func=cmd_quickstart)
+
+    p = sub.add_parser("apply-review", help="stamp review-log verdicts onto a records file")
+    p.add_argument("--in-path", dest="in_path", required=True)
+    p.add_argument("--review-log", dest="review_log", required=True)
+    p.set_defaults(func=cmd_apply_review)
 
     return parser
 
