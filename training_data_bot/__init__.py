@@ -1,12 +1,19 @@
 """
-Training Data Curation Bot
+Training Data Bot
 
-Enterprise-grade training data curation bot for LLM fine-tuning using Decodo Python automation.
+Turn raw documents into clean, provenance-tracked, training-ready datasets for
+LLM fine-tuning.
+
+Scope (honest):
+- Generation and evaluation are deterministic, offline and tutorial-oriented by
+  default. No model API calls are made out of the box.
+- The AI and Decodo clients are placeholder stubs kept for interface
+  compatibility; optional real model providers are separate, opt-in components.
 """
-__version__ = "0.1.0"
-__author__ = "Training Data Bot Team"
-__email__ = "team@company.com"
-__description__ = "Enterprise-grade training data curation bot for LLM fine-tuning"
+__version__ = "0.2.0"
+__author__ = "Adil Shamim"
+__email__ = "157037615+AdilShamim8@users.noreply.github.com"
+__description__ = "Document-to-dataset pipeline for LLM fine-tuning data"
 
 # Core imports for easy access
 from .core.config import settings
