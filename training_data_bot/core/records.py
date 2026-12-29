@@ -154,6 +154,7 @@ class TrainingRecord:
     quality: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     review: Dict[str, Any] = field(default_factory=lambda: {"status": "unreviewed"})
     tags: List[str] = field(default_factory=list)
+    split: Optional[str] = None  # "train" | "validation" | "test" (assignment, not identity)
     record_id: str = ""
 
     # ------------------------------------------------------------------ id
