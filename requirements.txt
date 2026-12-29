@@ -1,6 +1,9 @@
-# requirements.txt
+# Core runtime dependencies (mirrors pyproject.toml [project].dependencies)
 pydantic>=2.0.0
 httpx>=0.24.0
 beautifulsoup4>=4.12.0
 PyMuPDF>=1.23.0
+
+# Full-featured legacy set: DOCX source support.
+# Optional extras (`pip install -e ".[parquet]"`, `.[hf]`, `.[dev]`) are listed in pyproject.toml.
 python-docx>=0.8.11
