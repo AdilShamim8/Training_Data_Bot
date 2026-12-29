@@ -15,7 +15,13 @@ _warned = False
 
 
 def utcnow_compat() -> datetime:
-    """Naive-UTC now, behavior-identical to utcnow(), with a one-time warning."""
+    """Naive-UTC now, behavior-identical to utcnow(), with a one-time warning.
+
+    Internally uses the documented replacement
+    (``datetime.now(timezone.utc).replace(tzinfo=None)``) so the shim itself
+    never triggers Python's built-in utcnow deprecation — only this module's
+    own one-time migration warning fires.
+    """
     global _warned
     if not _warned:
         warnings.warn(
@@ -27,4 +33,6 @@ def utcnow_compat() -> datetime:
             stacklevel=2,
         )
         _warned = True
-    return datetime.utcnow()
+    from datetime import timezone
+
+    return datetime.now(timezone.utc).replace(tzinfo=None)
