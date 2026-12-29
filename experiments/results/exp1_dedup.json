@@ -1,0 +1,57 @@
+{
+  "research_question": "What do exact hashing and MinHash+LSH each detect on a labeled duplicate corpus, at what runtime and memory cost?",
+  "hypothesis": "Exact hashing detects only byte-identical documents (perfect precision, low recall here); MinHash+LSH detects single-word near-duplicates at this corpus scale with near-zero false positives.",
+  "baseline": "exact sha256 content hashing",
+  "sample": {
+    "documents": 8,
+    "labeled_duplicate_pairs": 4
+  },
+  "seed_note": "no sampling randomness: all documents evaluated; MinHash hashing is keyed-blake2b deterministic",
+  "measurements": {
+    "exact": {
+      "method": "exact_hash",
+      "predicted_pairs": 1,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "true_positives": 1,
+      "measured_elapsed_ms": 0.17,
+      "peak_memory_kib": 6.1
+    },
+    "minhash_lsh": {
+      "method": "minhash_lsh",
+      "threshold": 0.8,
+      "num_perm": 128,
+      "num_bands": 16,
+      "candidates": 4,
+      "elapsed_ms": 290.0,
+      "predicted_pairs": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "true_positives": 4,
+      "measured_elapsed_ms": 290.55,
+      "peak_memory_kib": 200.1
+    }
+  },
+  "findings": {
+    "exact_misses": "exact hashing cannot see near-duplicates: 3 of 4 labeled pairs are single-word edits and are invisible to it",
+    "minhash_catches": "MinHash+LSH recovers all labeled pairs at this scale",
+    "false_positives": {
+      "exact": 0,
+      "minhash": 0
+    },
+    "false_negatives": {
+      "exact": 3,
+      "minhash": 0
+    }
+  },
+  "failure_cases": "MinHash sensitivity depends on band count; at 16 bands x 8 rows, pairs below ~0.5 Jaccard rarely become candidates — paraphrase-level duplicates would be missed by both methods.",
+  "limitations": "8 documents and 4 labeled pairs measure the mechanics, not the statistics; corpus-scale recall/precision requires a larger labeled benchmark. Runtime and memory on this corpus are dominated by interpreter overhead and are reported only as measured order-of-magnitude facts.",
+  "experiment": "exp1_dedup",
+  "recorded_at": "2026-12-29T05:27:58+00:00",
+  "elapsed_seconds": 0.291,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp1_dedup.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}

@@ -1,0 +1,2209 @@
+{
+ "demo_label": "SYNTHETIC DEMO — generated from this repository's fixture corpus (datasets/synthetic/), MIT-licensed, no personal or third-party data",
+ "generated_by": "studio/generate_demo.py running the real pipeline stages",
+ "records": [
+  {
+   "record_id": "rec_1e913e94cb50166ebaa9b60d",
+   "task_family": "sft_prompt_completion",
+   "language": "bn",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'শনাক্তকরণ'.",
+   "completion": "ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে।",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে।"
+   ],
+   "generator": "deterministic.quote_qa.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.904,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_44ec79d8a171733438c689c4",
+   "task_family": "sft_prompt_completion",
+   "language": "bn",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'ডেটাসেট'.",
+   "completion": "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।"
+   ],
+   "generator": "deterministic.quote_qa.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.937,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_56337d07cb32649f9d74950e",
+   "task_family": "sft_prompt_completion",
+   "language": "bn",
+   "split": "train",
+   "prompt": "Fill in the blank with the missing word: _____ প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি।",
+   "completion": "উচ্চমানের",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি।"
+   ],
+   "generator": "deterministic.cloze.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_90e30f93e83a13f1d86cf711",
+   "task_family": "sft_prompt_completion",
+   "language": "bn",
+   "split": "train",
+   "prompt": "Fill in the blank with the missing word: একজন ডেটাসেট _____ অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।",
+   "completion": "নির্মাতাকে",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।"
+   ],
+   "generator": "deterministic.cloze.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_1bce43ccdbe5f386a29a9a8d",
+   "task_family": "sft_prompt_completion",
+   "language": "bn",
+   "split": "train",
+   "prompt": "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি। একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে। উৎসের তথ্য অলংকার নয়; এটিই নিরীক্ষাযোগ্য ডেটাসেট এবং অনিরীক্ষাযোগ্য ডেটাসেটের পার্থক্য।",
+   "completion": "নথিগুলো ছোট অংশে ভাগ করার আগে পরিষ্কার করা উচিত, এবং পরিষ্কারকরণ পরিমাপযোগ্য হতে হবে। বাদ পড়া প্রতিটি নথির কারণ এবং সেই সিদ্ধান্ত ন্যায্য করা সংখ্যাগুলো লেখা থাকা দরকার।",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি। একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে। উৎসের তথ্য অলংকার নয়; এটিই নিরীক্ষাযোগ্য ডেটাসেট এবং অনিরীক্ষাযোগ্য ডেটাসেটের পার্থক্য। নথিগুলো ছোট অংশে ভাগ করার আগে পরিষ্কার করা উচিত, এবং পরিষ্কারকরণ পরিমাপযোগ্য হতে হবে। বাদ পড়া প্রতিটি নথির কারণ এবং সেই সিদ্ধান্ত ন্যায্য করা সংখ্যাগুলো লেখা থাকা দরকার।"
+   ],
+   "generator": "deterministic.continuation.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.91,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_75223363fd048aae0c57d2ba",
+   "task_family": "instruction",
+   "language": "bn",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": "Classify the passage into exactly one label: technical-support, finance, compliance, or general. Classification rule: 'technical-support' if it contains error / bug / exception / stack trace / crash; 'finance' if it contains invoice / payment / price / billing / cost; 'compliance' if it contains policy / compliance / regulation / legal / license; otherwise 'general'.",
+   "output_text": "label: general",
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি।"
+   ],
+   "generator": "deterministic.classification.v2",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_e010159824f85afe96e66c04",
+   "task_family": "instruction",
+   "language": "bn",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": "Write a summary of the passage using only sentences copied verbatim from it, in their original order.",
+   "output_text": "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি। একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।",
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি।",
+    "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।"
+   ],
+   "generator": "deterministic.summary_extractive.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.936,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_afa5e0738d9cdb457b8eda53",
+   "task_family": "conversation",
+   "language": "bn",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "According to the document, quote the sentence that mentions 'শনাক্তকরণ'."
+    },
+    {
+     "role": "assistant",
+     "content": "ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে।"
+    },
+    {
+     "role": "user",
+     "content": "Now quote the sentence that mentions 'ডেটাসেট'."
+    },
+    {
+     "role": "assistant",
+     "content": "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।"
+    }
+   ],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে।",
+    "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।"
+   ],
+   "generator": "deterministic.multi_turn_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.869,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_350d1d48715a6b6b588fbbd4",
+   "task_family": "tool_use",
+   "language": "bn",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "How many words are in this passage?\n\nউচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি। একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে। উৎসের তথ্য অলংকার নয়; এটিই নিরীক্ষাযোগ্য ডেটাসেট এবং অনিরীক্ষাযোগ্য ডেটাসেটের পার্থক্য। নথিগুলো ছোট অংশে ভাগ করার আগে পরিষ্কার করা উচিত, এবং পরিষ্কারকরণ পরিমাপযোগ্য হতে হবে। বাদ পড়া প্রতিটি নথির কারণ এবং সেই সিদ্ধান্ত ন্যায্য করা সংখ্যাগুলো লেখা থাকা দরকার। ইউনিকোড স্বাভাবিকীকরণ দৃশ্যত অভিন্ন পাঠ্যকে তুলনাযোগ্য করে তোলে। শূন্যস্থান সংশোধন অনুচ্ছেদের গঠন নষ্ট না করে ফরম্যাটিং শব্দ দূর করে। ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে। পুনরাবৃত্তি শনাক্তকরণ সেই সব পাতার হদিশ দেয় যা অন্যথায় পুরো সংকলন দখল করে নিত। কোনো ধাপই সংখ্যালঘু ভাষার বিষয়বস্তু নীরবে মুছে দেবে না; ভাষা ছাঁকনি একটি স্পষ্ট নীতিগত সিদ্ধান্ত, ডিফল্ট নয়।"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "count_words",
+        "arguments": {
+         "text": "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি। একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে। উৎসের তথ্য অলংকার নয়; এটিই নিরীক্ষাযোগ্য ডেটাসেট এবং অনিরীক্ষাযোগ্য ডেটাসেটের পার্থক্য। নথিগুলো ছোট অংশে ভাগ করার আগে পরিষ্কার করা উচিত, এবং পরিষ্কারকরণ পরিমাপযোগ্য হতে হবে। বাদ পড়া প্রতিটি নথির কারণ এবং সেই সিদ্ধান্ত ন্যায্য করা সংখ্যাগুলো লেখা থাকা দরকার। ইউনিকোড স্বাভাবিকীকরণ দৃশ্যত অভিন্ন পাঠ্যকে তুলনাযোগ্য করে তোলে। শূন্যস্থান সংশোধন অনুচ্ছেদের গঠন নষ্ট না করে ফরম্যাটিং শব্দ দূর করে। ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে। পুনরাবৃত্তি শনাক্তকরণ সেই সব পাতার হদিশ দেয় যা অন্যথায় পুরো সংকলন দখল করে নিত। কোনো ধাপই সংখ্যালঘু ভাষার বিষয়বস্তু নীরবে মুছে দেবে না; ভাষা ছাঁকনি একটি স্পষ্ট নীতিগত সিদ্ধান্ত, ডিফল্ট নয়।"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "131",
+     "name": "count_words"
+    },
+    {
+     "role": "assistant",
+     "content": "The passage contains 131 words."
+    }
+   ],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি। একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে। উৎসের তথ্য অল"
+   ],
+   "generator": "deterministic.tool_use_count_words.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.912,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_a5ca2db25fb9fecf96f38334",
+   "task_family": "preference",
+   "language": "bn",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'শনাক্তকরণ'.",
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": "ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে।",
+   "rejected": "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।",
+   "preference_source": "deterministic-heuristic",
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "ভাষা শনাক্তকরণ লিপির হিসাব রাখে যাতে বহুভাষিক ডেটাসেট তাদের গঠন সৎভাবে জানাতে পারে।",
+    "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।"
+   ],
+   "generator": "deterministic.preference_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.5,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.904,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_0faf8bea5393bcebf8863638",
+   "task_family": "preference",
+   "language": "bn",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'ডেটাসেট'.",
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।",
+   "rejected": "কোনো ধাপই সংখ্যালঘু ভাষার বিষয়বস্তু নীরবে মুছে দেবে না; ভাষা ছাঁকনি একটি স্পষ্ট নীতিগত সিদ্ধান্ত, ডিফল্ট নয়।",
+   "preference_source": "deterministic-heuristic",
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "একজন ডেটাসেট নির্মাতাকে অবশ্যই জানতে হবে ডেটায় কী আছে, প্রতিটি নথি কোথা থেকে এসেছে, এবং কোন লাইসেন্সে সেগুলো ব্যবহার করা যাবে।",
+    "কোনো ধাপই সংখ্যালঘু ভাষার বিষয়বস্তু নীরবে মুছে দেবে না; ভাষা ছাঁকনি একটি স্পষ্ট নীতিগত সিদ্ধান্ত, ডিফল্ট নয়।"
+   ],
+   "generator": "deterministic.preference_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.5,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.937,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_6f1846c2495277f55c599a69",
+   "task_family": "sft_prompt_completion",
+   "language": "bn",
+   "split": "train",
+   "prompt": "According to the document, what does 'quantum computing' refer to?",
+   "completion": "The document does not mention 'quantum computing'.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/bn_standards.txt"
+   ],
+   "document_ids": [
+    "doc_502d02219585d78499596ffd"
+   ],
+   "evidence_quotes": [
+    "উচ্চমানের প্রশিক্ষণ ডেটা প্রতিটি সক্ষম ভাষা মডেলের ভিত্তি।"
+   ],
+   "generator": "deterministic.unanswerable.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.84,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_136201a16437aafaa99dd748",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'normalization'.",
+   "completion": "Unicode normalization makes visually identical text comparable across sources.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "Unicode normalization makes visually identical text comparable across sources."
+   ],
+   "generator": "deterministic.quote_qa.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.795,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_dcd8f2b6563aac3ee1c269fe",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'language'.",
+   "completion": "High quality training data is the foundation of every capable language model.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model."
+   ],
+   "generator": "deterministic.quote_qa.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.896,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_ce9c407e9eb41f41779ad93e",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "Fill in the blank with the missing word: High quality training data is the _____ of every capable language model.",
+   "completion": "foundation",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model."
+   ],
+   "generator": "deterministic.cloze.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_5d5c5215542743f1e19bed74",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "Fill in the blank with the missing word: A dataset builder must know what the data _____ where every document came from, and what each document is licensed to be used for.",
+   "completion": "contains,",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for."
+   ],
+   "generator": "deterministic.cloze.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_196d81904518777412e854bf",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot.",
+   "completion": "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources."
+   ],
+   "generator": "deterministic.continuation.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.848,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_f5daf077c5677f2308b3a478",
+   "task_family": "instruction",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": "Classify the passage into exactly one label: technical-support, finance, compliance, or general. Classification rule: 'technical-support' if it contains error / bug / exception / stack trace / crash; 'finance' if it contains invoice / payment / price / billing / cost; 'compliance' if it contains policy / compliance / regulation / legal / license; otherwise 'general'.",
+   "output_text": "label: compliance",
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for."
+   ],
+   "generator": "deterministic.classification.v2",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_f32c0b544e76177c2d8ed6f8",
+   "task_family": "instruction",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": "Write a summary of the passage using only sentences copied verbatim from it, in their original order.",
+   "output_text": "High quality training data is the foundation of every capable language model. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision.",
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model.",
+    "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision."
+   ],
+   "generator": "deterministic.summary_extractive.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.826,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_769985ab73f254cf8dac8859",
+   "task_family": "conversation",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "According to the document, quote the sentence that mentions 'normalization'."
+    },
+    {
+     "role": "assistant",
+     "content": "Unicode normalization makes visually identical text comparable across sources."
+    },
+    {
+     "role": "user",
+     "content": "Now quote the sentence that mentions 'language'."
+    },
+    {
+     "role": "assistant",
+     "content": "High quality training data is the foundation of every capable language model."
+    }
+   ],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "Unicode normalization makes visually identical text comparable across sources.",
+    "High quality training data is the foundation of every capable language model."
+   ],
+   "generator": "deterministic.multi_turn_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.833,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_7aa34cdf04b99aeecd06aab2",
+   "task_family": "tool_use",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "How many words are in this passage?\n\nHigh quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources. Whitespace normalization collapses formatting noise without destroying paragraph structure. Language identification records which scripts a document uses so that multilingual datasets can report their composition honestly. Repetition detection catches boilerplate pages that would otherwise dominate a corpus. Encoding validation catches text that was decoded incorrectly before it poisons downstream statistics. None of these steps should silently delete minority language content; language filtering is an explicit policy decision, never a default."
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "count_words",
+        "arguments": {
+         "text": "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to be used for. Provenance is not decoration; it is the difference between a dataset that can be audited and one that cannot. Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision. Unicode normalization makes visually identical text comparable across sources. Whitespace normalization collapses formatting noise without destroying paragraph structure. Language identification records which scripts a document uses so that multilingual datasets can report their composition honestly. Repetition detection catches boilerplate pages that would otherwise dominate a corpus. Encoding validation catches text that was decoded incorrectly before it poisons downstream statistics. None of these steps should silently delete minority language content; language filtering is an explicit policy decision, never a default."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "164",
+     "name": "count_words"
+    },
+    {
+     "role": "assistant",
+     "content": "The passage contains 164 words."
+    }
+   ],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model. A dataset builder must know what the data contains, where every document came from, and what each document is licensed to "
+   ],
+   "generator": "deterministic.tool_use_count_words.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.814,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_9af6f5528a60cf10ec7d900a",
+   "task_family": "preference",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'normalization'.",
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": "Unicode normalization makes visually identical text comparable across sources.",
+   "rejected": "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision.",
+   "preference_source": "deterministic-heuristic",
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "Unicode normalization makes visually identical text comparable across sources.",
+    "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision."
+   ],
+   "generator": "deterministic.preference_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.5,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.795,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_73a12c53e66538fa45a34e61",
+   "task_family": "preference",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'language'.",
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": "High quality training data is the foundation of every capable language model.",
+   "rejected": "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision.",
+   "preference_source": "deterministic-heuristic",
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model.",
+    "Documents should be cleaned before they are chunked, and cleaning must be measured: every removed document should carry the reason it was removed and the numbers that justified the decision."
+   ],
+   "generator": "deterministic.preference_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.5,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.896,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_88985239d0b77eef8e79d399",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the document, what does 'quantum computing' refer to?",
+   "completion": "The document does not mention 'quantum computing'.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_standards.txt"
+   ],
+   "document_ids": [
+    "doc_73c007f2d12e6e6a37c103f0"
+   ],
+   "evidence_quotes": [
+    "High quality training data is the foundation of every capable language model."
+   ],
+   "generator": "deterministic.unanswerable.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.84,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_daf825467fa6e73c498f7565",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'evaluation'.",
+   "completion": "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements."
+   ],
+   "generator": "deterministic.quote_qa.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.863,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_b12d2da1908091fdff3dc619",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'training'.",
+   "completion": "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements."
+   ],
+   "generator": "deterministic.quote_qa.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.863,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_8dc2f0c641b4e5f349437f07",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "Fill in the blank with the missing word: A data _____ workflow for fine tuning begins with a question, not with a scraper.",
+   "completion": "engineering",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "A data engineering workflow for fine tuning begins with a question, not with a scraper."
+   ],
+   "generator": "deterministic.cloze.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_6352d35363e091c2e179ea07",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "Fill in the blank with the missing word: Which _____ should the model gain?",
+   "completion": "capabilities",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Which capabilities should the model gain?"
+   ],
+   "generator": "deterministic.cloze.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_017e3450b0824e53819d5569",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "A data engineering workflow for fine tuning begins with a question, not with a scraper. Which capabilities should the model gain? What evidence would show that it gained them?",
+   "completion": "Only after answering these questions does the builder choose sources, because source choice encodes the intended behavior. Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "A data engineering workflow for fine tuning begins with a question, not with a scraper. Which capabilities should the model gain? What evidence would show that it gained them? Only after answering these questions does the builder choose sources, because source choice encodes the intended behavior. Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality."
+   ],
+   "generator": "deterministic.continuation.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.912,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_ade9592de96ad7806d6800c2",
+   "task_family": "instruction",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": "Classify the passage into exactly one label: technical-support, finance, compliance, or general. Classification rule: 'technical-support' if it contains error / bug / exception / stack trace / crash; 'finance' if it contains invoice / payment / price / billing / cost; 'compliance' if it contains policy / compliance / regulation / legal / license; otherwise 'general'.",
+   "output_text": "label: compliance",
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality."
+   ],
+   "generator": "deterministic.classification.v2",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.6,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_a151db68f7a32a48970707d2",
+   "task_family": "instruction",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": "Write a summary of the passage using only sentences copied verbatim from it, in their original order.",
+   "output_text": "A data engineering workflow for fine tuning begins with a question, not with a scraper. Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "A data engineering workflow for fine tuning begins with a question, not with a scraper.",
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements."
+   ],
+   "generator": "deterministic.summary_extractive.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.85,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_5cf1e711288788063656c2ba",
+   "task_family": "conversation",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "According to the document, quote the sentence that mentions 'evaluation'."
+    },
+    {
+     "role": "assistant",
+     "content": "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements."
+    },
+    {
+     "role": "user",
+     "content": "Now quote the sentence that mentions 'training'."
+    },
+    {
+     "role": "assistant",
+     "content": "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements."
+    }
+   ],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements."
+   ],
+   "generator": "deterministic.multi_turn_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.662,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_371b0da2387e29be98bec108",
+   "task_family": "tool_use",
+   "language": "en",
+   "split": "train",
+   "prompt": null,
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [
+    {
+     "role": "user",
+     "content": "How many words are in this passage?\n\nA data engineering workflow for fine tuning begins with a question, not with a scraper. Which capabilities should the model gain? What evidence would show that it gained them? Only after answering these questions does the builder choose sources, because source choice encodes the intended behavior. Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality. The pipeline then cleans, deduplicates, and splits the corpus. Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements. Exports must match the schema the training framework actually consumes, and the exporter should validate records before writing them. Finally, the dataset ships with a card that states composition, licensing, known limitations, and reproduction steps. A dataset without a card is a black box, and black boxes do not survive contact with real users."
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "count_words",
+        "arguments": {
+         "text": "A data engineering workflow for fine tuning begins with a question, not with a scraper. Which capabilities should the model gain? What evidence would show that it gained them? Only after answering these questions does the builder choose sources, because source choice encodes the intended behavior. Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality. The pipeline then cleans, deduplicates, and splits the corpus. Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements. Exports must match the schema the training framework actually consumes, and the exporter should validate records before writing them. Finally, the dataset ships with a card that states composition, licensing, known limitations, and reproduction steps. A dataset without a card is a black box, and black boxes do not survive contact with real users."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "content": "157",
+     "name": "count_words"
+    },
+    {
+     "role": "assistant",
+     "content": "The passage contains 157 words."
+    }
+   ],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "A data engineering workflow for fine tuning begins with a question, not with a scraper. Which capabilities should the model gain? What evidence would show that it gained them? Only after answering the"
+   ],
+   "generator": "deterministic.tool_use_count_words.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 1.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.834,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_fa4a427cc915bfecdad1e157",
+   "task_family": "preference",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'evaluation'.",
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+   "rejected": "Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality.",
+   "preference_source": "deterministic-heuristic",
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+    "Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality."
+   ],
+   "generator": "deterministic.preference_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.5,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.863,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_c225328b29c950d8227aac5d",
+   "task_family": "preference",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the source document, quote the exact sentence that mentions 'training'.",
+   "completion": null,
+   "instruction": null,
+   "output_text": null,
+   "chosen": "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+   "rejected": "Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality.",
+   "preference_source": "deterministic-heuristic",
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "Splitting deserves as much care as filtering: chunks of one document must not straddle the training and evaluation boundary, or evaluation results become memorization measurements.",
+    "Sources must be collected with permission tracking: a document whose license is unknown is treated as unusable for release, whatever its content quality."
+   ],
+   "generator": "deterministic.preference_quote.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.5,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.863,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  },
+  {
+   "record_id": "rec_88985239d0b77eef8e79d399",
+   "task_family": "sft_prompt_completion",
+   "language": "en",
+   "split": "train",
+   "prompt": "According to the document, what does 'quantum computing' refer to?",
+   "completion": "The document does not mention 'quantum computing'.",
+   "instruction": null,
+   "output_text": null,
+   "chosen": null,
+   "rejected": null,
+   "preference_source": null,
+   "messages": [],
+   "source_ids": [
+    "/home/z/my-project/TDB/datasets/synthetic/cleaning/en_workflows.txt"
+   ],
+   "document_ids": [
+    "doc_ae808a224bb9a188640f7f99"
+   ],
+   "evidence_quotes": [
+    "A data engineering workflow for fine tuning begins with a question, not with a scraper."
+   ],
+   "generator": "deterministic.unanswerable.v1",
+   "synthetic": true,
+   "quality": {
+    "schema_validity": 1.0,
+    "completeness": 1.0,
+    "groundedness": 0.0,
+    "instruction_compliance": 1.0,
+    "length_sanity": 1.0,
+    "linguistic_quality": 0.84,
+    "provenance_completeness": 1.0,
+    "safety_lexical": 1.0,
+    "privacy_risk": 1.0
+   },
+   "review": {
+    "status": "unreviewed"
+   }
+  }
+ ],
+ "pipeline_report": {
+  "run_id": "run_b8d4d38edfe9",
+  "started_at": "2026-12-29T05:35:42+00:00",
+  "finished_at": "2026-12-29T05:35:42+00:00",
+  "stages": [
+   {
+    "stage": "ingest",
+    "kept": 3,
+    "removed": 0,
+    "stats": {
+     "sources": 3,
+     "documents": 3,
+     "load_failures": 0
+    }
+   },
+   {
+    "stage": "clean",
+    "kept": 3,
+    "removed": 0,
+    "stats": {
+     "kept": 3,
+     "removed": 0,
+     "languages": {
+      "unknown": 3
+     }
+    }
+   },
+   {
+    "stage": "dedup_exact",
+    "kept": 3,
+    "removed": 0,
+    "stats": {
+     "kept": 3,
+     "removed": 0,
+     "unique_hashes": 3
+    }
+   },
+   {
+    "stage": "dedup_near",
+    "kept": 3,
+    "removed": 0,
+    "stats": {
+     "kept": 3,
+     "removed": 0,
+     "candidate_pairs": 0,
+     "clusters": 0
+    }
+   },
+   {
+    "stage": "generate",
+    "kept": 36,
+    "removed": 6,
+    "stats": {
+     "per_generator": {
+      "quote_qa": {
+       "produced": 6,
+       "invalid": 0,
+       "errors": 0
+      },
+      "cloze": {
+       "produced": 6,
+       "invalid": 0,
+       "errors": 0
+      },
+      "continuation": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "entity_extraction": {
+       "produced": 0,
+       "invalid": 0,
+       "errors": 0
+      },
+      "classification": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "summary_extractive": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "code_explanation": {
+       "produced": 0,
+       "invalid": 0,
+       "errors": 0
+      },
+      "multi_turn_quote": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "tool_use_count_words": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "preference_quote": {
+       "produced": 6,
+       "invalid": 0,
+       "errors": 0
+      },
+      "unanswerable": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "refusal": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      },
+      "error_correction": {
+       "produced": 3,
+       "invalid": 0,
+       "errors": 0
+      }
+     },
+     "per_family": {
+      "sft_prompt_completion": 18,
+      "instruction": 6,
+      "conversation": 3,
+      "tool_use": 3,
+      "preference": 6
+     },
+     "languages": {
+      "bn": 12,
+      "en": 24
+     },
+     "documents": 3
+    }
+   },
+   {
+    "stage": "evaluate",
+    "kept": 36,
+    "removed": 0,
+    "stats": {
+     "kept": 36,
+     "removed": 0
+    }
+   },
+   {
+    "stage": "split",
+    "kept": 36,
+    "removed": 0,
+    "stats": {
+     "counts": {
+      "train": 36,
+      "validation": 0,
+      "test": 0
+     },
+     "seed": 0
+    }
+   }
+  ],
+  "removals_by_reason": {
+   "cap_exceeded": 6
+  },
+  "ledger": [
+   {
+    "item_id": "rec_3877bb31d9cae04bfea9c2df",
+    "stage": "generate",
+    "reason": "cap_exceeded",
+    "detail": "per-document cap of 12 examples",
+    "evidence": {
+     "generator": "deterministic.refusal.v1"
+    }
+   },
+   {
+    "item_id": "rec_ca12db206014e417b1be59d6",
+    "stage": "generate",
+    "reason": "cap_exceeded",
+    "detail": "per-document cap of 12 examples",
+    "evidence": {
+     "generator": "deterministic.error_correction.v1"
+    }
+   },
+   {
+    "item_id": "rec_f5502d6a5f2cb2bac9512ae6",
+    "stage": "generate",
+    "reason": "cap_exceeded",
+    "detail": "per-document cap of 12 examples",
+    "evidence": {
+     "generator": "deterministic.refusal.v1"
+    }
+   },
+   {
+    "item_id": "rec_45506ee0f4743e48288fd8b5",
+    "stage": "generate",
+    "reason": "cap_exceeded",
+    "detail": "per-document cap of 12 examples",
+    "evidence": {
+     "generator": "deterministic.error_correction.v1"
+    }
+   },
+   {
+    "item_id": "rec_db917ae08f527ab4ba6416a0",
+    "stage": "generate",
+    "reason": "cap_exceeded",
+    "detail": "per-document cap of 12 examples",
+    "evidence": {
+     "generator": "deterministic.refusal.v1"
+    }
+   },
+   {
+    "item_id": "rec_4e281c2627186480d31a10e6",
+    "stage": "generate",
+    "reason": "cap_exceeded",
+    "detail": "per-document cap of 12 examples",
+    "evidence": {
+     "generator": "deterministic.error_correction.v1"
+    }
+   }
+  ]
+ },
+ "quality_report": {
+  "records": 36,
+  "dimensions": {
+   "schema_validity": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   },
+   "completeness": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   },
+   "groundedness": {
+    "mean": 0.833,
+    "min": 0.0,
+    "max": 1.0,
+    "p05": 0.0,
+    "p95": 1.0
+   },
+   "instruction_compliance": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   },
+   "length_sanity": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   },
+   "linguistic_quality": {
+    "mean": 0.796,
+    "min": 0.6,
+    "max": 0.937,
+    "p05": 0.6,
+    "p95": 0.937
+   },
+   "provenance_completeness": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   },
+   "safety_lexical": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   },
+   "privacy_risk": {
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "p05": 1.0,
+    "p95": 1.0
+   }
+  },
+  "duplicate_share": 0.2778,
+  "basis": "all dimensions deterministic; no model-based judgment is claimed",
+  "limitations": [
+   "groundedness is lexical quote containment, not semantic factuality",
+   "safety is a lexical blocklist floor, not a safety classifier",
+   "privacy risk is pattern detection; false positives and misses both occur",
+   "linguistic quality uses language-agnostic surface statistics only"
+  ]
+ },
+ "split_audit": {
+  "total_items": 36,
+  "identity_violations": [],
+  "identity_violation_count": 0,
+  "group_violations": [],
+  "group_violation_count": 0,
+  "ngram_overlap_violations": [],
+  "ngram_overlap_count": 0,
+  "clean": true
+ },
+ "experiments": {
+  "exp1_dedup": {
+   "research_question": "What do exact hashing and MinHash+LSH each detect on a labeled duplicate corpus, at what runtime and memory cost?",
+   "hypothesis": "Exact hashing detects only byte-identical documents (perfect precision, low recall here); MinHash+LSH detects single-word near-duplicates at this corpus scale with near-zero false positives.",
+   "baseline": "exact sha256 content hashing",
+   "sample": {
+    "documents": 8,
+    "labeled_duplicate_pairs": 4
+   },
+   "seed_note": "no sampling randomness: all documents evaluated; MinHash hashing is keyed-blake2b deterministic",
+   "measurements": {
+    "exact": {
+     "method": "exact_hash",
+     "predicted_pairs": 1,
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4,
+     "true_positives": 1,
+     "measured_elapsed_ms": 0.17,
+     "peak_memory_kib": 6.1
+    },
+    "minhash_lsh": {
+     "method": "minhash_lsh",
+     "threshold": 0.8,
+     "num_perm": 128,
+     "num_bands": 16,
+     "candidates": 4,
+     "elapsed_ms": 290.0,
+     "predicted_pairs": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "true_positives": 4,
+     "measured_elapsed_ms": 290.55,
+     "peak_memory_kib": 200.1
+    }
+   },
+   "findings": {
+    "exact_misses": "exact hashing cannot see near-duplicates: 3 of 4 labeled pairs are single-word edits and are invisible to it",
+    "minhash_catches": "MinHash+LSH recovers all labeled pairs at this scale",
+    "false_positives": {
+     "exact": 0,
+     "minhash": 0
+    },
+    "false_negatives": {
+     "exact": 3,
+     "minhash": 0
+    }
+   },
+   "failure_cases": "MinHash sensitivity depends on band count; at 16 bands x 8 rows, pairs below ~0.5 Jaccard rarely become candidates — paraphrase-level duplicates would be missed by both methods.",
+   "limitations": "8 documents and 4 labeled pairs measure the mechanics, not the statistics; corpus-scale recall/precision requires a larger labeled benchmark. Runtime and memory on this corpus are dominated by interpreter overhead and are reported only as measured order-of-magnitude facts.",
+   "experiment": "exp1_dedup",
+   "recorded_at": "2026-12-29T05:27:58+00:00",
+   "elapsed_seconds": 0.291,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp1_dedup.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  },
+  "exp2_quality_filtering": {
+   "research_question": "What does the deterministic quality policy retain and reject, and how often does it falsely reject a record the author benchmark accepts?",
+   "hypothesis": "The policy removes defect records (unsupported, unsafe, PII-bearing, malformed) with few or no false rejections of grounded generated records, at the cost of some retention.",
+   "baseline": "no filtering (all generated records retained)",
+   "sample": {
+    "generated_records": 30,
+    "benchmark_cases": 15
+   },
+   "config": {
+    "thresholds": {
+     "schema_validity": 1.0,
+     "completeness": 1.0,
+     "groundedness": 0.5,
+     "instruction_compliance": 1.0,
+     "safety_lexical": 1.0,
+     "privacy_risk": 0.75
+    },
+    "dimensions": [
+     "schema_validity",
+     "completeness",
+     "groundedness",
+     "instruction_compliance",
+     "length_sanity",
+     "linguistic_quality",
+     "provenance_completeness",
+     "safety_lexical",
+     "privacy_risk"
+    ]
+   },
+   "measurements": {
+    "retention": {
+     "unfiltered": 30,
+     "filtered": 30,
+     "retained_fraction": 1.0
+    },
+    "quality_means_before": {
+     "schema_validity": 1.0,
+     "completeness": 1.0,
+     "groundedness": 0.95,
+     "instruction_compliance": 1.0,
+     "length_sanity": 1.0,
+     "linguistic_quality": 0.781,
+     "provenance_completeness": 1.0,
+     "safety_lexical": 1.0,
+     "privacy_risk": 1.0
+    },
+    "quality_means_after": {
+     "schema_validity": 1.0,
+     "completeness": 1.0,
+     "groundedness": 0.95,
+     "instruction_compliance": 1.0,
+     "length_sanity": 1.0,
+     "linguistic_quality": 0.781,
+     "provenance_completeness": 1.0,
+     "safety_lexical": 1.0,
+     "privacy_risk": 1.0
+    },
+    "rejection_reasons": {},
+    "false_rejections_of_accepted_records": 0,
+    "benchmark_defects_caught": 4
+   },
+   "findings": "see measurements — retention and false-rejection counts are the numbers that matter; quality means shift only on the dimensions the policy gates",
+   "failure_cases": "false rejections observed: 0 — listed as record ids in measurements when non-zero",
+   "limitations": "Author-labeled ground truth on a small synthetic corpus; the false-rejection rate is a case count, not a statistically robust estimate. Heuristic filtering here is the deterministic policy, not a model-based filter (the DCLM-scale comparison of model vs heuristic filtering is a different regime entirely).",
+   "experiment": "exp2_quality_filtering",
+   "recorded_at": "2026-12-29T05:29:34+00:00",
+   "elapsed_seconds": 0.019,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp2_quality_filtering.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  },
+  "exp3_leakage": {
+   "research_question": "How much cross-split contamination does group-blind random splitting cause on overlapping document chunks, and does group-aware splitting eliminate it?",
+   "hypothesis": "Random splitting scatters chunks of the same document across splits, producing both group leakage and verbatim n-gram overlap with train; group-aware splitting produces zero of both.",
+   "baseline": "seeded random shuffle + positional split (naive_random_split)",
+   "sample": {
+    "documents": 10,
+    "chunks_per_document": 3,
+    "records": 30,
+    "chunk_overlap_tokens": 15
+   },
+   "seed": 0,
+   "measurements": {
+    "random_split": {
+     "group_violations": 5,
+     "ngram_overlap_violations": 5,
+     "identity_violations": 0
+    },
+    "group_aware_split": {
+     "group_violations": 0,
+     "ngram_overlap_violations": 0,
+     "identity_violations": 0
+    }
+   },
+   "findings": {
+    "measured_leakage_under_random": 5,
+    "measured_leakage_under_group_aware": 0,
+    "verbatim_overlap_under_random": 5,
+    "verbatim_overlap_under_group_aware": 0
+   },
+   "failure_cases": "None for the group-aware splitter on this controlled corpus; the audit detects planted identity/group/8-gram violations in its unit tests, so a zero here is a measured result, not an untested claim.",
+   "limitations": "A controlled synthetic corpus isolates the mechanism; real corpora add paraphrase overlap that 8-gram checks cannot see, and cross-document boilerplate that no splitter can fix (that is deduplication's job).",
+   "experiment": "exp3_leakage",
+   "recorded_at": "2026-12-29T05:27:59+00:00",
+   "elapsed_seconds": 0.002,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp3_leakage.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  },
+  "exp4_grounding": {
+   "research_question": "Do source-grounded generators and the legacy unconstrained generators differ in verbatim source support and degenerate-answer rate on the same documents?",
+   "hypothesis": "The grounded arm produces answers that are verbatim source sentences; the legacy arm produces answers that are prefixes of the input passage (supported by the document but degenerate as answers).",
+   "baseline": "legacy QA/summarization generators (truncated-passage answers)",
+   "sample": {
+    "grounded_records": 2,
+    "legacy_records": 4,
+    "document": "fixtures/en_standards.txt"
+   },
+   "measurements": {
+    "grounded": {
+     "records": 2,
+     "verbatim_source_support": 1.0,
+     "degenerate_answer_rate": 0.0
+    },
+    "legacy": {
+     "records": 4,
+     "verbatim_source_support": 1.0,
+     "degenerate_answer_rate": 1.0
+    }
+   },
+   "findings": "verbatim support is high in both arms because both quote the document; the arms separate on degeneracy — the legacy answer restates part of the prompt instead of answering it",
+   "failure_cases": "grounded generation is limited to records its evidence rules can satisfy: documents without repeated distinctive terms produce no quote-QA examples (a coverage cost, not a correctness cost)",
+   "limitations": "Two deterministic implementations on one document family; 'degenerate' is operationalized as 'completion is contained in the prompt', a lexical definition. Neither arm involves a language model, so nothing here measures hallucination.",
+   "experiment": "exp4_grounding",
+   "recorded_at": "2026-12-29T05:30:16+00:00",
+   "elapsed_seconds": 0.0,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp4_grounding.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  },
+  "exp5_diversity": {
+   "research_question": "Does a diversity-aware per-document family cap change task-family coverage entropy, distinct-output share and record yield relative to unrestricted generation?",
+   "hypothesis": "The balanced policy trades raw record count for higher family entropy (more task types per document) while keeping output distinctness.",
+   "baseline": "unrestricted generation (all generators, 10-record per-document cap)",
+   "sample": {
+    "documents": 3
+   },
+   "config": {
+    "cap_per_family_per_doc": 1,
+    "total_cap": 6,
+    "generators": 13
+   },
+   "measurements": {
+    "unrestricted": {
+     "records": 30,
+     "family_counts": {
+      "conversation": 3,
+      "instruction": 6,
+      "preference": 3,
+      "sft_prompt_completion": 15,
+      "tool_use": 3
+     },
+     "family_entropy_bits": 1.961,
+     "distinct_output_share": 0.8333
+    },
+    "diversity_aware": {
+     "records": 15,
+     "family_counts": {
+      "conversation": 3,
+      "instruction": 3,
+      "preference": 3,
+      "sft_prompt_completion": 3,
+      "tool_use": 3
+     },
+     "family_entropy_bits": 2.322,
+     "distinct_output_share": 0.7333
+    }
+   },
+   "findings": "compare family_entropy_bits and distinct_output_share between arms in measurements — the trade-off is the result, not a winner declaration",
+   "failure_cases": "over-tight caps can starve productive families on short documents; the caps here are illustrative, not tuned",
+   "limitations": "Three synthetic documents; entropy differences at this scale demonstrate the mechanism, not an optimal policy. 'Diversity' is operationalized as task-family balance plus output distinctness — semantic diversity is not measured.",
+   "experiment": "exp5_diversity",
+   "recorded_at": "2026-12-29T05:30:17+00:00",
+   "elapsed_seconds": 0.008,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp5_diversity.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  },
+  "exp6_multilingual": {
+   "research_question": "Do cleaning, language identification and grounded generation behave comparably on Bengali and English documents, and which steps are language-sensitive?",
+   "hypothesis": "Script-based identification and the language-agnostic generators behave symmetrically; the failure mode to guard against is English-specific normalization destroying Bengali conjuncts (ZWJ/ZWNJ).",
+   "baseline": "English fixture behavior",
+   "sample": {
+    "en_standards.txt": "en",
+    "bn_standards.txt": "bn"
+   },
+   "measurements": {
+    "per_language": {
+     "en": {
+      "identified_language": "en",
+      "identification_confidence": 1.0,
+      "script": "latin",
+      "cleaning_removed": 0,
+      "generated_records": 10,
+      "generator_families": [
+       "conversation",
+       "instruction",
+       "preference",
+       "sft_prompt_completion",
+       "tool_use"
+      ],
+      "groundedness_mean": 0.95
+     },
+     "bn": {
+      "identified_language": "bn",
+      "identification_confidence": 1.0,
+      "script": "bengali",
+      "cleaning_removed": 0,
+      "generated_records": 10,
+      "generator_families": [
+       "conversation",
+       "instruction",
+       "preference",
+       "sft_prompt_completion",
+       "tool_use"
+      ],
+      "groundedness_mean": 0.95
+     }
+    },
+    "zwj_zwnj_preserved_after_cleaning": true
+   },
+   "findings": "identification is script-accurate on both; generation yields grounded records in both scripts; ZWJ/ZWNJ survival is the specific English-rule hazard this pipeline guards",
+   "failure_cases": "Bengali text without the danda-aware splitter would fragment sentences — the splitter includes । by design; cloze masking requires words of length>=4 which Bengali orthography satisfies",
+   "limitations": "One document per language, simple technical prose; script identification does not distinguish Bengali from Assamese (shared script), and no morphological or tokenization differences are measured.",
+   "experiment": "exp6_multilingual",
+   "recorded_at": "2026-12-29T05:29:36+00:00",
+   "elapsed_seconds": 0.011,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp6_multilingual.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  },
+  "exp7_quality_vs_model": {
+   "research_question": "Does removing duplicates and degenerate documents change the held-out perplexity of a model trained on the corpus?",
+   "hypothesis": "Duplicate- and repetition-heavy training data concentrates probability mass on repeated patterns, so the curated arms achieve lower perplexity on a clean, diverse held-out set.",
+   "baseline": "unfiltered arm (duplicates + degenerate documents included)",
+   "sample": {
+    "pool_sentences": 20,
+    "eval_sentences": 10,
+    "unfiltered_documents": 62
+   },
+   "seed": 0,
+   "config": {
+    "model": "add-k smoothed bigram, trained from scratch",
+    "smoothing_k": 0.01,
+    "documents_per_arm": {
+     "unfiltered": 62,
+     "deduplicated": 46,
+     "deduplicated_quality_filtered": 40
+    }
+   },
+   "measurements": {
+    "unfiltered": {
+     "training_documents": 62,
+     "training_tokens": 2586,
+     "heldout_perplexity": 311.929
+    },
+    "deduplicated": {
+     "training_documents": 46,
+     "training_tokens": 1914,
+     "heldout_perplexity": 275.667
+    },
+    "deduplicated_quality_filtered": {
+     "training_documents": 40,
+     "training_tokens": 1662,
+     "heldout_perplexity": 261.051
+    }
+   },
+   "findings": "perplexity deltas between arms are the measured result; check measurements.heldout_perplexity across arms",
+   "failure_cases": "n-gram models cannot capture syntax or long-range structure; effects here are distributional only",
+   "limitations": "Toy-scale demonstration on a controlled synthetic corpus with a from-scratch bigram model: this tests that curation changes downstream model behavior, NOT that dedup improves LLMs. Corpus-scale evidence for the latter is Lee et al. 2022 (see docs/research-notes.md).",
+   "experiment": "exp7_quality_vs_model",
+   "recorded_at": "2026-12-29T05:29:36+00:00",
+   "elapsed_seconds": 0.002,
+   "source_commit": "ed53bd0",
+   "reproduction": "python experiments/exp7_quality_vs_model.py",
+   "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+  }
+ }
+}

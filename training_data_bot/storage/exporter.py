@@ -8,35 +8,50 @@ from ..models import Dataset, TrainingExample
 
 
 class DatasetExporter:
-    async def export(self, dataset: Dataset, path, format: str, split_data: bool = True):
+    """Write a :class:`Dataset` to disk as JSONL, JSON or CSV.
+
+    Split exports write ``<base>_train.<ext>``, ``<base>_validation.<ext>`` and
+    ``<base>_test.<ext>`` for **every** supported format, and ``export()`` returns
+    the path of the train artifact that was actually written.
+
+    This closes GAP-003: the previous version (a) returned the un-suffixed path,
+    which never existed on disk, and (b) silently ignored ``split_data`` for the
+    JSON and CSV formats, writing the full dataset instead of the requested
+    splits.
+    """
+
+    async def export(self, dataset: Dataset, path, format: str = "jsonl", split_data: bool = True):
         output_path = Path(path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
         export_format = (format or "jsonl").lower()
+        if export_format not in ("jsonl", "json", "csv"):
+            raise ValueError(f"Unsupported export format: {format}")
+
         examples = dataset.examples
 
         if split_data and examples:
-            train, validation, test = self._split_examples(examples, dataset.train_split, dataset.validation_split)
+            train, validation, test = self._split_examples(
+                examples, dataset.train_split, dataset.validation_split
+            )
             base = output_path.with_suffix("")
-            if export_format == "jsonl":
-                await asyncio.gather(
-                    asyncio.to_thread(self._write_jsonl, base.with_name(f"{base.name}_train.jsonl"), train),
-                    asyncio.to_thread(self._write_jsonl, base.with_name(f"{base.name}_validation.jsonl"), validation),
-                    asyncio.to_thread(self._write_jsonl, base.with_name(f"{base.name}_test.jsonl"), test),
-                )
-                return output_path
+            for name, part in (("train", train), ("validation", validation), ("test", test)):
+                target = base.with_name(f"{base.name}_{name}.{export_format}")
+                if export_format == "jsonl":
+                    await asyncio.to_thread(self._write_jsonl, target, part)
+                elif export_format == "json":
+                    await asyncio.to_thread(self._write_json, target, dataset, part)
+                else:
+                    await asyncio.to_thread(self._write_csv, target, part)
+            return base.with_name(f"{base.name}_train.{export_format}")
 
         if export_format == "jsonl":
             await asyncio.to_thread(self._write_jsonl, output_path, examples)
-            return output_path
-        if export_format == "json":
-            await asyncio.to_thread(self._write_json, output_path, dataset)
-            return output_path
-        if export_format == "csv":
+        elif export_format == "json":
+            await asyncio.to_thread(self._write_json, output_path, dataset, examples)
+        else:
             await asyncio.to_thread(self._write_csv, output_path, examples)
-            return output_path
-
-        raise ValueError(f"Unsupported export format: {format}")
+        return output_path
 
     def _split_examples(self, examples: List[TrainingExample], train_split: float, validation_split: float):
         total = len(examples)
@@ -60,16 +75,16 @@ class DatasetExporter:
             for example in examples:
                 file_obj.write(json.dumps(self._example_to_record(example), ensure_ascii=False) + "\n")
 
-    def _write_json(self, path: Path, dataset: Dataset):
+    def _write_json(self, path: Path, dataset: Dataset, examples: List[TrainingExample]):
         payload = {
             "id": str(dataset.id),
             "name": dataset.name,
             "description": dataset.description,
-            "total_examples": dataset.total_examples,
+            "total_examples": len(examples),
             "train_split": dataset.train_split,
             "validation_split": dataset.validation_split,
             "test_split": dataset.test_split,
-            "examples": [self._example_to_record(example) for example in dataset.examples],
+            "examples": [self._example_to_record(example) for example in examples],
         }
         with path.open("w", encoding="utf-8") as file_obj:
             json.dump(payload, file_obj, indent=2, ensure_ascii=False)

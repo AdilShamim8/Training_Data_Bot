@@ -1,0 +1,53 @@
+{
+  "research_question": "Do cleaning, language identification and grounded generation behave comparably on Bengali and English documents, and which steps are language-sensitive?",
+  "hypothesis": "Script-based identification and the language-agnostic generators behave symmetrically; the failure mode to guard against is English-specific normalization destroying Bengali conjuncts (ZWJ/ZWNJ).",
+  "baseline": "English fixture behavior",
+  "sample": {
+    "en_standards.txt": "en",
+    "bn_standards.txt": "bn"
+  },
+  "measurements": {
+    "per_language": {
+      "en": {
+        "identified_language": "en",
+        "identification_confidence": 1.0,
+        "script": "latin",
+        "cleaning_removed": 0,
+        "generated_records": 10,
+        "generator_families": [
+          "conversation",
+          "instruction",
+          "preference",
+          "sft_prompt_completion",
+          "tool_use"
+        ],
+        "groundedness_mean": 0.95
+      },
+      "bn": {
+        "identified_language": "bn",
+        "identification_confidence": 1.0,
+        "script": "bengali",
+        "cleaning_removed": 0,
+        "generated_records": 10,
+        "generator_families": [
+          "conversation",
+          "instruction",
+          "preference",
+          "sft_prompt_completion",
+          "tool_use"
+        ],
+        "groundedness_mean": 0.95
+      }
+    },
+    "zwj_zwnj_preserved_after_cleaning": true
+  },
+  "findings": "identification is script-accurate on both; generation yields grounded records in both scripts; ZWJ/ZWNJ survival is the specific English-rule hazard this pipeline guards",
+  "failure_cases": "Bengali text without the danda-aware splitter would fragment sentences — the splitter includes । by design; cloze masking requires words of length>=4 which Bengali orthography satisfies",
+  "limitations": "One document per language, simple technical prose; script identification does not distinguish Bengali from Assamese (shared script), and no morphological or tokenization differences are measured.",
+  "experiment": "exp6_multilingual",
+  "recorded_at": "2026-12-29T05:29:36+00:00",
+  "elapsed_seconds": 0.011,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp6_multilingual.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}

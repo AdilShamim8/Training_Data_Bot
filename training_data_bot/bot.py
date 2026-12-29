@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Union, Any
 from uuid import UUID
 
+from .core.compat import utcnow_compat
 from .core.config import settings
 from .core.logging import get_logger, LogContext
 from .core.exceptions import TrainingDataBotError, ConfigurationError
@@ -116,13 +117,13 @@ class TrainingDataBot:
         quality_threshold = float(kwargs.get("quality_threshold", 0.65))
 
         job = ProcessingJob(
-            name=f"document_processing_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}",
+            name=f"document_processing_{utcnow_compat().strftime('%Y%m%d_%H%M%S')}",
             job_type="document_processing",
             status="running",
             total_items=len(documents),
             processed_items=0,
-            started_at=datetime.utcnow(),
-            estimated_completion=datetime.utcnow() + timedelta(minutes=max(1, len(documents))),
+            started_at=utcnow_compat(),
+            estimated_completion=utcnow_compat() + timedelta(minutes=max(1, len(documents))),
         )
         self.jobs[job.id] = job
 
@@ -212,6 +213,79 @@ class TrainingDataBot:
         dataset = await self.process_documents(documents=documents, task_types=task_types)
         await self.export_dataset(dataset=dataset, output_path=output_path, format=export_format)
         return dataset
+
+    def run_pipeline(
+        self,
+        sources,
+        out_dir,
+        max_examples_per_doc: int = 10,
+        seed: int = 0,
+    ) -> Dict[str, Any]:
+        """Run the modern pipeline: sources → validated, split records + artifacts.
+
+        This is the opt-in modern surface: the legacy async methods above keep
+        their exact baseline behavior. Returns the records and the full run
+        report; writes records/pipeline/quality/audit/manifest artifacts to
+        ``out_dir`` (the same artifact set as ``training-data-bot quickstart``).
+        """
+        from .core.pipeline import PipelineRunner
+        from .deduplication import ExactDedupStage, NearDuplicateDedupStage
+        from .evaluation.quality import QualityStage, dataset_quality_report
+        from .generation import GenerationStage
+        from .io import save_records
+        from .lineage import build_manifest, compute_dataset_version, render_dataset_card, write_manifest
+        from .preprocessing import CleanStage
+        from .sources.ingest import IngestStage
+        from .splitting import SplitPolicy, SplitStage, audit_cross_split
+
+        from pathlib import Path as _Path
+
+        target = _Path(out_dir)
+        runner = PipelineRunner([
+            IngestStage(),
+            CleanStage(),
+            ExactDedupStage(),
+            NearDuplicateDedupStage(),
+            GenerationStage(max_examples_per_doc=max_examples_per_doc),
+            QualityStage(),
+            SplitStage(SplitPolicy(seed=seed)),
+        ])
+        records, report = runner.execute(list(sources))
+
+        save_records(records, target / "records.jsonl")
+        (target / "pipeline_report.json").write_text(
+            __import__("json").dumps(report.to_dict(), indent=2, ensure_ascii=False, default=str),
+            encoding="utf-8",
+        )
+        quality = dataset_quality_report(records)
+        splits = {"train": [], "validation": [], "test": []}
+        for record in records:
+            splits[record.split].append(record)
+        audit = audit_cross_split(splits)
+        (target / "split_audit.json").write_text(
+            __import__("json").dumps(audit, indent=2, ensure_ascii=False, default=str),
+            encoding="utf-8",
+        )
+        version = compute_dataset_version(records)
+        manifest = build_manifest(
+            records,
+            version=version.version,
+            split_seed=seed,
+            quality_report={"dimensions": quality["dimensions"], "duplicate_share": quality["duplicate_share"]},
+            dedup_report={"removals_by_reason": report.removals_by_reason()},
+            known_limitations=quality["limitations"],
+            reproduction={"api": "TrainingDataBot.run_pipeline", "seed": seed},
+        )
+        write_manifest(manifest, target / "manifest.json")
+        (target / "DATASET_CARD.md").write_text(render_dataset_card(manifest, name="pipeline_run"), encoding="utf-8")
+
+        return {
+            "records": records,
+            "report": report.to_dict(),
+            "quality": quality,
+            "split_audit": audit,
+            "version": version.to_dict(),
+        }
 
     def get_statistics(self) -> Dict[str, Any]:
         return {

@@ -1,5 +1,10 @@
 from .config import settings
-from .exceptions import TrainingDataBotError, ConfigurationError, DocumentLoadError
+from .exceptions import (
+    TrainingDataBotError,
+    ConfigurationError,
+    DocumentLoadError,
+    UnsupportedTaskTypeError,
+)
 from .logging import get_logger, LogContext
 
 __all__ = [
@@ -7,6 +12,7 @@ __all__ = [
     "TrainingDataBotError",
     "ConfigurationError",
     "DocumentLoadError",
+    "UnsupportedTaskTypeError",
     "get_logger",
     "LogContext",
 ]

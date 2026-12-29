@@ -1,0 +1,38 @@
+{
+  "research_question": "How much cross-split contamination does group-blind random splitting cause on overlapping document chunks, and does group-aware splitting eliminate it?",
+  "hypothesis": "Random splitting scatters chunks of the same document across splits, producing both group leakage and verbatim n-gram overlap with train; group-aware splitting produces zero of both.",
+  "baseline": "seeded random shuffle + positional split (naive_random_split)",
+  "sample": {
+    "documents": 10,
+    "chunks_per_document": 3,
+    "records": 30,
+    "chunk_overlap_tokens": 15
+  },
+  "seed": 0,
+  "measurements": {
+    "random_split": {
+      "group_violations": 5,
+      "ngram_overlap_violations": 5,
+      "identity_violations": 0
+    },
+    "group_aware_split": {
+      "group_violations": 0,
+      "ngram_overlap_violations": 0,
+      "identity_violations": 0
+    }
+  },
+  "findings": {
+    "measured_leakage_under_random": 5,
+    "measured_leakage_under_group_aware": 0,
+    "verbatim_overlap_under_random": 5,
+    "verbatim_overlap_under_group_aware": 0
+  },
+  "failure_cases": "None for the group-aware splitter on this controlled corpus; the audit detects planted identity/group/8-gram violations in its unit tests, so a zero here is a measured result, not an untested claim.",
+  "limitations": "A controlled synthetic corpus isolates the mechanism; real corpora add paraphrase overlap that 8-gram checks cannot see, and cross-document boilerplate that no splitter can fix (that is deduplication's job).",
+  "experiment": "exp3_leakage",
+  "recorded_at": "2026-12-29T05:27:59+00:00",
+  "elapsed_seconds": 0.002,
+  "source_commit": "ed53bd0",
+  "reproduction": "python experiments/exp3_leakage.py",
+  "dataset_provenance": "synthetic fixture corpora under datasets/synthetic/ (original, machine-written, MIT with the repository)"
+}

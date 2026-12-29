@@ -1,0 +1,27 @@
+{
+  "description": "Ground-truth duplicate labels for the synthetic dedup fixture corpus. Groups list file stems that are true duplicates of one another (exact copies or single-word edits). All other pairs are true non-duplicates by construction.",
+  "duplicate_groups": [
+    [
+      "en_pipeline",
+      "en_pipeline_copy"
+    ],
+    [
+      "en_pipeline",
+      "en_pipeline_edited"
+    ],
+    [
+      "bn_pipeline",
+      "bn_pipeline_edited"
+    ],
+    [
+      "en_pipeline_copy",
+      "en_pipeline_edited"
+    ]
+  ],
+  "notes": {
+    "en_pipeline_copy": "byte-identical copy of en_pipeline",
+    "en_pipeline_edited": "single-word edit of en_pipeline ('pages' -> 'sources')",
+    "bn_pipeline_edited": "single-word edit of bn_pipeline",
+    "transitive_pair": "en_pipeline_copy and en_pipeline_edited are duplicates of each other by construction (both derive from en_pipeline); initially missing from this ground truth and caught by the evaluation harness itself"
+  }
+}
