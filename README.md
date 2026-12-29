@@ -42,8 +42,15 @@ training-data-bot evaluate --in-path output/records.jsonl --report output/qualit
 training-data-bot split --in-path output/records.jsonl --seed 0
 training-data-bot export --in-path output/records.jsonl --out-dir output/exports
 training-data-bot manifest --in-path output/records.jsonl --out output/manifest.json
+training-data-bot verify --in-path output/records.jsonl --manifest output/manifest.json
+training-data-bot overlap --in-path output/records.jsonl --reference other_dataset/records.jsonl --out output/overlap.json
+training-data-bot apply-review --in-path output/records.jsonl --review-log reviews.jsonl
 training-data-bot inspect --in-path output/records.jsonl
 ```
+
+Six runnable `examples/` scripts walk through the dedup measurement, the
+leakage audit, the privacy pipeline, provider configuration (fully offline),
+governance and the full quickstart.
 
 ## Real model providers (optional)
 
