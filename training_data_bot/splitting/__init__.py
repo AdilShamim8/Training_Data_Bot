@@ -7,6 +7,7 @@ from .splitter import (
     split_counts,
 )
 from .stages import SplitStage
+from .temporal import domain_split, temporal_split
 
 __all__ = [
     "audit_cross_split",
@@ -16,4 +17,6 @@ __all__ = [
     "naive_random_split",
     "split_counts",
     "SplitStage",
+    "domain_split",
+    "temporal_split",
 ]
