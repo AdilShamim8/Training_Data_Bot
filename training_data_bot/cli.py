@@ -179,6 +179,55 @@ def cmd_manifest(args) -> int:
     return 0
 
 
+def cmd_verify(args) -> int:
+    """Verify a records file against its manifest (release integrity check)."""
+    from .lineage import verify_records_file
+
+    result = verify_records_file(args.in_path, args.manifest)
+    if result["verified"]:
+        print(f"verified: {len(load_records(args.in_path))} records match manifest version {result['dataset_version']}")
+        return 0
+    print("MISMATCHES FOUND:")
+    for mismatch in result["mismatches"]:
+        print(f"  - {mismatch}")
+    return 1
+
+
+def cmd_overlap(args) -> int:
+    """Measure 8-gram overlap of records against a reference file.
+
+    Flagged n-grams are evidence of verbatim sharing, not proof of
+    contamination; partial checks never certify cleanliness.
+    """
+    from .deduplication import detect_overlap
+
+    records = load_records(args.in_path)
+    reference_docs = load_records(args.reference)
+
+    def texts_of(items):
+        out = []
+        for item in items:
+            parts = [
+                getattr(item, field, None) or ""
+                for field in ("text", "prompt", "completion", "instruction", "input_text", "output_text", "chosen", "rejected")
+            ]
+            parts.extend(message.content or "" for message in (item.messages or []))
+            out.append(" ".join(parts))
+        return out
+
+    report = detect_overlap(texts_of(records), texts_of(reference_docs), n=args.ngram)
+    summary = {
+        "records": report["documents_a"],
+        "flagged": report["documents_flagged"],
+        "flag_ratio": report["flag_ratio"],
+        "gram_overlap": report["gram_overlap"],
+        "note": "n-gram flags are evidence of verbatim sharing, not proof of contamination; a clean result here never certifies cleanliness against paraphrase",
+    }
+    _write_json(summary, args.out)
+    print(f"overlap check -> {args.out}: {summary['flagged']}/{summary['records']} records flagged (gram overlap {summary['gram_overlap']})")
+    return 0
+
+
 def cmd_apply_review(args) -> int:
     """Apply a review log (JSONL) to a records file, in place.
 
@@ -342,6 +391,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--in-path", dest="in_path", required=True)
     p.add_argument("--review-log", dest="review_log", required=True)
     p.set_defaults(func=cmd_apply_review)
+
+    p = sub.add_parser("verify", help="verify a records file against its manifest")
+    p.add_argument("--in-path", dest="in_path", required=True)
+    p.add_argument("--manifest", required=True)
+    p.set_defaults(func=cmd_verify)
+
+    p = sub.add_parser("overlap", help="measure n-gram overlap against a reference records file")
+    p.add_argument("--in-path", dest="in_path", required=True)
+    p.add_argument("--reference", required=True)
+    p.add_argument("--ngram", type=int, default=8)
+    p.add_argument("--out", default="output/overlap_report.json")
+    p.set_defaults(func=cmd_overlap)
 
     return parser
 

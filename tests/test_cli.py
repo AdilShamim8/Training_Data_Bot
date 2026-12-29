@@ -139,3 +139,48 @@ def test_apply_review_stamps_verdicts_and_reports_disagreements(tmp_path, capsys
     assert target.review["reviewer"] == "bob"
     others = [r for r in restored if r.record_id != first_id]
     assert all(r.review["status"] == "unreviewed" for r in others)
+
+
+def test_verify_command_detects_drift(tmp_path, capsys):
+    from training_data_bot.cli import main
+    from training_data_bot.lineage import build_manifest, write_manifest
+    from training_data_bot.io import load_records
+
+    records_path = tmp_path / "records.jsonl"
+    assert main(["ingest", str(CORPUS), "--out", str(tmp_path / "docs.jsonl")]) == 0
+    assert main(["clean", "--in-path", str(tmp_path / "docs.jsonl"), "--out", str(tmp_path / "c.jsonl")]) == 0
+    assert main(["generate", "--in-path", str(tmp_path / "c.jsonl"), "--out", str(records_path)]) == 0
+    records = load_records(str(records_path))
+    manifest = build_manifest(records, version="1.0.0")
+    manifest_path = write_manifest(manifest, tmp_path / "manifest.json")
+
+    assert main(["verify", "--in-path", str(records_path), "--manifest", str(manifest_path)]) == 0
+    assert "verified" in capsys.readouterr().out
+
+    # drift the records: the verify command must fail with named mismatches
+    altered = load_records(str(records_path))[:-1]
+    from training_data_bot.io import save_records
+
+    save_records(altered, str(records_path))
+    assert main(["verify", "--in-path", str(records_path), "--manifest", str(manifest_path)]) == 1
+    out = capsys.readouterr().out
+    assert "MISMATCHES" in out and "record count" in out
+
+
+def test_overlap_command_reports_flags(tmp_path, capsys):
+    from training_data_bot.cli import main
+
+    docs = tmp_path / "docs.jsonl"
+    records = tmp_path / "records.jsonl"
+    assert main(["ingest", str(CORPUS), "--out", str(docs)]) == 0
+    assert main(["clean", "--in-path", str(docs), "--out", str(tmp_path / "c.jsonl")]) == 0
+    assert main(["generate", "--in-path", str(tmp_path / "c.jsonl"), "--out", str(records)]) == 0
+
+    out = tmp_path / "overlap.json"
+    assert main(["overlap", "--in-path", str(records), "--reference", str(records), "--out", str(out)]) == 0
+    assert "flagged" in capsys.readouterr().out
+    import json as json_module
+
+    summary = json_module.loads(out.read_text(encoding="utf-8"))
+    assert summary["records"] == summary["flagged"]  # self-comparison flags everything
+    assert "never certifies cleanliness" in summary["note"]
